@@ -13,4 +13,4 @@ jobs:
         run: app/test.sh
       - name: Sidecar tests
         working-directory: sidecar
-        run: uv run pytest -q
+        run: uv run pytest -q && uv run basedpyright
