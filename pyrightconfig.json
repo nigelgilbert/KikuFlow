@@ -1,5 +1,6 @@
 {
   // At the repo root so the editor and the CLI read the same settings.
+  // The examples too, so they are checked against `Plugin`.
   "include": ["sidecar/src", "sidecar/tests", "examples"],
   "extraPaths": ["sidecar/src"],
   "venvPath": "sidecar",
