@@ -28,6 +28,15 @@ private func characterBeforeCaret(in input: AXUIElement, selection: AXValue) -> 
     return value.substring(with: NSRange(location: before.location, length: 1))
 }
 
+/// Ask the frontmost app to report its text inputs to Accessibility.
+@MainActor func exposeTextInputs() {
+    guard let app = NSWorkspace.shared.frontmostApplication else { return }
+    let element = AXUIElementCreateApplication(app.processIdentifier)
+    AXUIElementSetMessagingTimeout(element, 0.25)
+    // Electron apps build their accessibility tree only once a client sets this attribute.
+    AXUIElementSetAttributeValue(element, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+}
+
 @MainActor func paste(_ text: String) {
     // With no text input to land in, the dictation stays on the clipboard for the user to paste.
     let system = AXUIElementCreateSystemWide()
