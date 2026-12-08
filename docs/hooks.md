@@ -51,6 +51,8 @@ The first three are the text hooks, and a return from one means:
 
 Stopping in `on_transcribed` or `on_cleaned` means nothing is pasted and nothing is logged. By `on_sent` the paste has already happened, so `""` there only keeps the dictation out of the log, and `on_done` doesn't fire.
 
+The paste can put a space in front of the text `on_cleaned` returns, as [Paste and permissions](customization.md#paste-and-permissions) describes. `on_sent` gets the text without that space.
+
 If you said nothing, no hooks fire.
 
 ## More than one file

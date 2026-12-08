@@ -129,6 +129,7 @@ enum Status: Equatable {
         }
         activity = .listening
         render(.listening(level: 0))
+        exposeTextInputs()  // asked now, so the app has the length of the dictation to build its tree
     }
 
     private func finishListening() {

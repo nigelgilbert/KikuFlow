@@ -85,6 +85,6 @@ The ReFyne cleanup model is a gated Hugging Face repo: it downloads only after t
 ## Development
 
 ```sh
-uv run pytest -q && uv run ruff check . && uv run pyright
+uv run pytest -q && uv run ruff check . && uv run basedpyright
 uv run kiku-sidecar 48123
 ```

@@ -16,7 +16,12 @@ dependencies = [
 kiku-sidecar = "kiku_sidecar.server:main"
 
 [dependency-groups]
-dev = ["httpx", "pyright", "pytest", "ruff"]
+dev = [
+    "basedpyright>=1.40.2",
+    "httpx",
+    "pytest",
+    "ruff",
+]
 
 [build-system]
 requires = ["uv_build>=0.9,<0.14"]
@@ -30,9 +35,3 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
-
-[tool.pyright]
-# The examples too, so they are checked against `Plugin`.
-include = ["src", "tests", "scripts", "../examples"]
-venvPath = "."
-venv = ".venv"
