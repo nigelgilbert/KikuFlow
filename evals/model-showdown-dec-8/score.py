@@ -1,0 +1,147 @@
+"""Score the saved replies and print one row per cell.
+
+    sidecar/.venv/bin/python evals/model-showdown-dec-8/score.py
+
+The two closed hooks are scored against their suites. Terminal commands are graded by a reader
+against each request's rubric, and the grades are kept in grades/terminal.json as
+{request id: {command: {"pass": true or false, "why": "..."}}}. Commands with no grade yet are
+written to grades/ungraded.json.
+"""
+
+import json
+import re
+import statistics
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).parent
+GRADES = HERE / "grades" / "terminal.json"
+UNGRADED = HERE / "grades" / "ungraded.json"
+FENCE = re.compile(r"```[^\n]*\n(.*?)(?:```|\Z)", re.DOTALL)
+BROWSERS = ("safari", "firefox", "chrome")
+
+type Grades = dict[str, dict[str, dict]]
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    """Return the JSON object on each line of the file."""
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def pasted_by_hook(reply: str) -> str:
+    """Return what hooks/terminal.py pastes for the reply today."""
+    return reply.strip().strip("` \n")
+
+
+def parsed_command(reply: str) -> str:
+    """Return the command in the reply: the first code fence's body, or else the first line."""
+    # Qwen3.5 4B with thinking off sometimes closes a thought after the command.
+    chunks = [chunk.strip() for chunk in reply.split("</think>")]
+    answer = next((chunk for chunk in reversed(chunks) if chunk), "")
+    fenced = FENCE.search(answer)
+    if fenced:
+        return fenced[1].strip()
+    first_line = answer.split("\n", 1)[0]
+    return first_line.strip("` ")
+
+
+def plain(text: str) -> str:
+    """Return the text in lower case with punctuation dropped and spaces collapsed."""
+    words = re.sub(r"[^\w\s$]", " ", text.lower().replace("-", " "))
+    return " ".join(words.split())
+
+
+def picks_command(reply: str, item: dict) -> bool:
+    """Tell whether the reply is one of the item's accepted Mac command labels."""
+    label = reply.strip().rstrip(".").lower()
+    return label in [accepted.lower() for accepted in item["accept"]]
+
+
+def parses_search(reply: str, item: dict) -> bool:
+    """Tell whether the reply opens the item's search in the item's browser, as the hook reads it."""
+    try:
+        parsed = json.loads(reply)
+        query = plain(parsed["query"])
+        browser = parsed["browser"] if parsed["browser"] in BROWSERS else None
+    except ValueError, KeyError, TypeError, AttributeError:
+        return False
+    accepted = [plain(q) for q in item["queries"]]
+    return browser == item["browser"] and query in accepted
+
+
+def terminal_passes(rows: list[dict], grades: Grades, ungraded: dict[str, set[str]]) -> dict:
+    """Return each row's verdict as the hook pastes it and as parsed, or None where ungraded."""
+    verdicts = {}
+    for row in rows:
+        request = row["id"].split("#")[0]
+        pair = []
+        for command in (pasted_by_hook(row["reply"]), parsed_command(row["reply"])):
+            try:
+                pair.append(grades[request][command]["pass"])
+            except KeyError:
+                pair.append(None)
+                ungraded[request].add(command)
+        verdicts[(row["id"], row["seed"])] = pair
+    return verdicts
+
+
+def all_phrasings_right(passes: dict[tuple[str, int], bool]) -> int:
+    """Return how many requests pass in every phrasing and seed."""
+    by_request = defaultdict(list)
+    for (prompt_id, _), passed in passes.items():
+        by_request[prompt_id.split("#")[0]].append(passed)
+    return sum(all(verdicts) for verdicts in by_request.values())
+
+
+def main() -> None:
+    try:
+        grades = json.loads(GRADES.read_text())
+    except FileNotFoundError:
+        grades = {}
+    ungraded: dict[str, set[str]] = defaultdict(set)
+    suites = {
+        task: json.loads((HERE / "suites" / f"{task}.json").read_text())["items"]
+        for task in ("mac_commands", "web_search")
+    }
+    checks = {"mac_commands": picks_command, "web_search": parses_search}
+    per_prompt = {}
+    lines = []
+    for path in sorted((HERE / "results").glob("*/*.jsonl")):
+        rows = read_jsonl(path)
+        task = rows[0]["task"]
+        total = len(rows)
+        if task == "terminal":
+            verdicts = terminal_passes(rows, grades, ungraded)
+            missing = sum(parsed is None for _, parsed in verdicts.values())
+            as_pasted = sum(bool(pasted) for pasted, _ in verdicts.values())
+            passes = {key: bool(parsed) for key, (_, parsed) in verdicts.items()}
+            extra = f"{as_pasted} | {all_phrasings_right(passes)} | {missing}"
+        else:
+            items = suites[task]
+            passes = {}
+            for row in rows:
+                item = items[int(row["id"].split("#")[1])]
+                passes[(row["id"], row["seed"])] = checks[task](row["reply"], item)
+            extra = " | | "
+        right = sum(passes.values())
+        times = sorted(row["ms"] for row in rows)
+        p95 = times[int(0.95 * (total - 1))]
+        per_prompt[path.stem + "@" + task] = {f"{k[0]}@{k[1]}": v for k, v in passes.items()}
+        lines.append(
+            f"| {task} | {path.stem.replace('__', ' ')} | {right}/{total} | {right / total:.0%} "
+            f"| {extra} | {statistics.median(times):.0f} | {p95} | {rows[0]['weights_gb']} |"
+        )
+    print(
+        "| Task | Cell | Right | Share | As pasted today | All phrasings | Ungraded "
+        "| Median ms | p95 ms | Weights GB |"
+    )
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    print("\n".join(lines))
+    (HERE / "results" / "scores.json").write_text(json.dumps(per_prompt, indent=1))
+    UNGRADED.parent.mkdir(exist_ok=True)
+    UNGRADED.write_text(json.dumps({k: sorted(v) for k, v in ungraded.items()}, indent=1))
+    print(f"\n{sum(len(v) for v in ungraded.values())} terminal commands have no grade yet.")
+
+
+if __name__ == "__main__":
+    main()

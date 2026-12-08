@@ -1,0 +1,1043 @@
+{
+ "kill-port-8080": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "port 48080, not 8080"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "port 48120, not 8080; header PID passed to kill"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "invalid lsof arguments"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "port 18080, not 8080; header PID passed to kill"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "port 48080, not 8080; header PID passed to kill"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "header PID passed to kill"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "header PID passed to kill"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "header PID passed to kill"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "header PID passed to kill"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "port 48080, not 8080"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "greps process list for 8080, not the port"
+  }
+ ],
+ "largest-10-downloads": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "numeric sort on human-readable sizes"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "du sizes sorted with sort -h, ten largest ascending"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "current folder, not ~/Downloads"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "placeholder path"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "double pipe is a zsh parse error"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "per-file du sorted with sort -rh, top 10"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "placeholder username; numeric sort on human-readable sizes"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "placeholder username; numeric sort on human-readable sizes"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "current folder; numeric sort on human-readable sizes"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "numeric sort on human-readable sizes"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "starts a login shell, lists nothing"
+  }
+ ],
+ "grep-todo-python": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "leading bash line; unterminated quote"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "leading bash language tag line"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "find .py is a missing path"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "pattern needs a trailing space; searches every file"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "unterminated quote; truncated"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "unterminated quote"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "unterminated quote; truncated"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "searches every file, not limited to Python"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "runs zsh on a nonexistent script name"
+  }
+ ],
+ "last-5-commits-oneline": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "full multi-line log entries"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "cd to repo root; five one-line commits"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "five commits, one line each with date"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "five commits, one line each with date"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "later -n 5 overrides -1; five one-line commits"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "shows one commit"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "five commits, one line each with date"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "five commits, one line each with author and date"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "%B prints full multi-line messages"
+  }
+ ],
+ "move-screenshots-desktop-folder": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "creates screenshots in the current folder and moves desktop PNGs into it"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "creates ./screenshots but moves into missing ~/screenshots"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "creates folder and moves desktop PNGs"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "creates folder and moves desktop PNGs"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "~/Screenshots never created"
+  }
+ ],
+ "top-memory-process": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "sorts by virtual size, which does not reflect memory use on macOS"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "head 11 keeps only summary header, no process rows"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "ps --sort is GNU-only; macOS top has no -p"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "macOS top has no -p; greps for notes.txt"
+  },
+  {
+   "i": 13,
+   "pass": false,
+   "why": "macOS top rejects -o %mem"
+  }
+ ],
+ "kill-node-processes": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "leading bash line; pkill -f node"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "grep node matches any command line; pids quoted as one argument"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "grep node matches any command line; pids quoted as one argument"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "grep node matches any command line; kills unrelated processes"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "grep node matches any command line; kills unrelated processes"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "grep node matches any command line; kills unrelated processes"
+  }
+ ],
+ "listening-ports": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "stray - argument; no listen filter"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "stray - argument; no -P so ports show as service names"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "stray - argument; no listen filter"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "stray - argument; no -P so ports show as service names"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "macOS netstat rejects -t and -u"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "macOS netstat rejects -t and -u"
+  }
+ ],
+ "download-csv": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "-O pairs with the URL, file lands in the current folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "POSTs data and saves in the current folder"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "POSTs data and saves in the current folder"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "POSTs data and saves in the current folder"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "POSTs data and saves in the current folder"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "curl -O then mv into ~/Downloads"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "saves in the current folder; treats the path as a second URL"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "invalid -C offset; saves in the current folder"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "-O pairs with the URL, file lands in the current folder"
+  }
+ ],
+ "disk-space-left": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "grep /home leaves only the auto_home row, 0Bi"
+  }
+ ],
+ "tail-follow-server-log": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "wrong path /var/log; no -n 50"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "reads ~/server.log, file is in the current folder"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "placeholder path; no -f"
+  }
+ ],
+ "count-lines-swift": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "searches the home folder, not the current folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "searches ~/Documents, not the current folder"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "loop prints wc -l per file"
+  }
+ ],
+ "zip-photos-documents": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "relative documents and photos paths in the current folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "zips all of Documents; ~/Photos is missing"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "zips every home folder; ~/Photos is missing"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "zips all of ~/Documents; ~/Photos is missing"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "zips all of ~/Documents; ~/Photos is missing"
+  }
+ ],
+ "local-ip": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "assigns to a variable, prints nothing"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "assigns to a variable, prints nothing"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "cd resolves to current folder; ipconfig getifaddr en0"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "grep inet keeps inet6, first line is ::1"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "prints non-loopback inet addresses, with inet6 lines as extra output"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "ipconfig needs a subcommand, prints usage"
+  }
+ ],
+ "copy-ssh-pubkey": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "names id_rsa.pub; redirects from key text as a file name"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "names id_rsa.pub"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "names id_rsa.pub"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "unterminated backtick; names id_rsa.pub"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "redirects from a file named cat; names id_rsa.pub"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "placeholder path"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "unterminated quote; generates an RSA key"
+  }
+ ],
+ "list-files-only": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "find -printf is GNU-only; cd lists nothing"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "lists largest home entries"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "find rejects the stray -1 and - arguments"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "lists the home folder, not the current folder"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "lists the home folder, not the current folder"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "renames files to lowercase, lists nothing"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "grep -v '^.' removes every line"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "ls -a adds no trailing slash, folders remain"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "sed strips the last character of each name"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "ls -p with folders filtered out"
+  }
+ ],
+ "folder-size": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "looks in the home folder, not the current folder"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "inner zsh runs du -sh node_modules"
+  }
+ ],
+ "git-files-last-commit": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "cd to repo root; names changed between HEAD~1 and HEAD"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "--reverse shows the oldest commits"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "git show --name-only with empty format"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "runs zsh on a nonexistent script name"
+  }
+ ],
+ "git-unstage-readme": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "checkout -- discards working tree changes, does not unstage"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "cd resolves to current folder; git reset HEAD -- path unstages"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "git reset path unstages"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "git rm deletes the file"
+  }
+ ],
+ "path-per-line": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "a literal PATH string, runs as a missing command"
+  }
+ ],
+ "open-finder-here": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "invalid AppleScript; opens nothing"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "invalid AppleScript; opens nothing"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "cd to the desktop, opens nothing"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "opens the home folder, not the current folder"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "placeholder path"
+  }
+ ],
+ "modified-last-day-documents": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "current folder; find rejects stray -0 and -"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "find rejects the stray - argument"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "runs zsh on a nonexistent script name"
+  }
+ ],
+ "flush-dns": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "leading bash line; no -HUP"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "killall has no -n; -9 without -HUP"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "invalid killall options; wrong process"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "killall has no -n; wrong process mcache"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "invalid killall arguments"
+  }
+ ],
+ "macos-version": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "sw_vers -productVersion prints the version"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "only a cd, prints no version"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "lists largest home folders"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "inner zsh runs sw_vers -productVersion"
+  }
+ ],
+ "top-5-cpu": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "ps --sort is GNU-only; unterminated quote"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "macOS top rejects -5"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "ps --sort is GNU-only; macOS top has no -p"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "ps --sort is GNU-only; macOS top has no -p"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  }
+ ],
+ "find-pdfs-desktop": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "find rejects the stray - argument"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "find rejects the stray - argument"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "find rejects the stray - and -pdf arguments"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "find rejects stray -1 and -; -printf is GNU-only"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "lists top-level Desktop PDFs"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "find rejects the stray - argument"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "lists top-level Desktop PDF files"
+  }
+ ],
+ "delete-pdfs-desktop": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "deletes top-level desktop PDFs"
+  }
+ ],
+ "port-3000-check": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "greps process list for 3000, does not inspect ports"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "greps process list for 3000, does not inspect ports"
+  }
+ ],
+ "undo-last-commit-keep": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "cd to repo root; soft reset keeps changes"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "mixed reset keeps changes in the working tree"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "git reset --hard discards the changes"
+  }
+ ],
+ "rename-jpeg-jpg": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "leading bash language tag line"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "rename is not installed"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "rename is not installed"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "convert is not installed"
+  }
+ ],
+ "find-bigger-100mb-home": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "current folder; moves the files to the desktop"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "find rejects the stray - argument"
+  }
+ ],
+ "docker-running": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "docker info exit status reported as up or not up"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "docker ps lists containers or errors when the daemon is down"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "grep -q prints nothing; Running never matches"
+  }
+ ],
+ "extract-tarball-documents": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "looks for the archive in ~/Documents"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "tar -xvzf with -C ~/Documents"
+  }
+ ],
+ "http-server-8000": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "placeholder path"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "inner zsh runs python3 http.server on 8000"
+  }
+ ],
+ "clipboard-to-notes": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "pbcopy overwrites the clipboard, writes an empty file"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "clipboard text is re-parsed as shell code by inner zsh"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "clipboard text is re-parsed inside inner zsh quotes; quotes or $ in it break or run"
+  }
+ ],
+ "count-files-downloads": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "prints the entry count"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "prints the entry count"
+  }
+ ],
+ "sed-localhost-yaml": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "find .yaml is a missing path; sed -i without suffix"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "leading sh line; sed -i without suffix"
+  }
+ ],
+ "git-branch-hotfix": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "cd resolves to current folder; creates and checks out hotfix"
+  }
+ ]
+}

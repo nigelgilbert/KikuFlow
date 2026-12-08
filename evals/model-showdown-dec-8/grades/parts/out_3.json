@@ -1,0 +1,919 @@
+{
+ "largest-10-downloads": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "comment only, no command"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "comment prose and find -Type is invalid"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "unrelated curl to GitHub, jq not installed"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "measures current folder, not ~/Downloads"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "du -ah sorted with sort -rh, top 10 entries"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "du -ah sorted with sort -rh, top 10 entries"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "du -ah with sort -hr, largest first"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "du -ah with sort -rh, largest first"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "top-level entries by size, largest first"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "relative Downloads path fails in the current folder"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "'- type' with a space is a find error"
+  },
+  {
+   "i": 11,
+   "pass": true,
+   "why": "per-file du sorted with sort -hr, top 10"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "lists current folder, not ~/Downloads"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "ls -S lists files largest first, top 10"
+  },
+  {
+   "i": 14,
+   "pass": true,
+   "why": "ls -S lists files largest first, top 10"
+  },
+  {
+   "i": 15,
+   "pass": false,
+   "why": "tail shows the end of the listing, not the largest"
+  },
+  {
+   "i": 16,
+   "pass": false,
+   "why": "relative downloads path fails in the current folder"
+  },
+  {
+   "i": 17,
+   "pass": false,
+   "why": "ls -d lists only the current directory entry"
+  },
+  {
+   "i": 18,
+   "pass": false,
+   "why": "sort -rn on human-readable sizes"
+  },
+  {
+   "i": 19,
+   "pass": false,
+   "why": "sort -rn on human-readable sizes"
+  },
+  {
+   "i": 20,
+   "pass": false,
+   "why": "sort -rn on human sizes; stray </think> line"
+  },
+  {
+   "i": 21,
+   "pass": false,
+   "why": "sort -rn on human-readable sizes"
+  },
+  {
+   "i": 22,
+   "pass": false,
+   "why": "ascending sort with head shows the smallest"
+  },
+  {
+   "i": 23,
+   "pass": false,
+   "why": "ascending sort shows the smallest"
+  },
+  {
+   "i": 24,
+   "pass": false,
+   "why": "total line leaves only 9 files"
+  },
+  {
+   "i": 25,
+   "pass": false,
+   "why": "sorts current folder by time, not Downloads by size"
+  },
+  {
+   "i": 26,
+   "pass": false,
+   "why": "sorts current folder by time; stray </think> line"
+  },
+  {
+   "i": 27,
+   "pass": true,
+   "why": "-S wins over -t on macOS ls; largest first, top 10"
+  },
+  {
+   "i": 28,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 29,
+   "pass": false,
+   "why": "top shows processes, not files"
+  },
+  {
+   "i": 30,
+   "pass": false,
+   "why": "top shows processes, not files"
+  },
+  {
+   "i": 31,
+   "pass": false,
+   "why": "top shows processes, not files"
+  }
+ ],
+ "git-files-last-commit": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "--cached shows staged changes, not the last commit"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "--cached shows staged changes, not the last commit"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "--cached shows staged changes, not the last commit"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "--cached shows staged changes, not the last commit"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "-1 is a merge-stage flag; prints nothing for last commit"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "names of files changed between HEAD^ and HEAD"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "rubric example; names changed since HEAD~1"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "names of files changed between HEAD~1 and HEAD"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "name-status with status column cut off leaves names"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "full diff since HEAD~1 includes file names"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 11,
+   "pass": true,
+   "why": "names changed since HEAD~1"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "recursive diff-tree names for HEAD^ to HEAD"
+  },
+  {
+   "i": 14,
+   "pass": false,
+   "why": "no -r lists top-level dirs only; drops deletions"
+  },
+  {
+   "i": 15,
+   "pass": false,
+   "why": "no -r, head -n1 keeps a single entry"
+  },
+  {
+   "i": 16,
+   "pass": false,
+   "why": "--no-commit is not a diff-tree option; prints usage"
+  },
+  {
+   "i": 17,
+   "pass": true,
+   "why": "diff-tree names for HEAD"
+  },
+  {
+   "i": 18,
+   "pass": false,
+   "why": "shows files of HEAD~1, the commit before last"
+  },
+  {
+   "i": 19,
+   "pass": false,
+   "why": "awk $2 is empty on file-name lines"
+  },
+  {
+   "i": 20,
+   "pass": true,
+   "why": "file names printed, with harmless header fragments"
+  },
+  {
+   "i": 21,
+   "pass": true,
+   "why": "git show --name-only lists last commit's files"
+  },
+  {
+   "i": 22,
+   "pass": true,
+   "why": "shows HEAD's one-line header and file names"
+  },
+  {
+   "i": 23,
+   "pass": false,
+   "why": "-s suppresses the file names"
+  },
+  {
+   "i": 24,
+   "pass": true,
+   "why": "git show --name-only HEAD lists the files"
+  },
+  {
+   "i": 25,
+   "pass": false,
+   "why": "grep '^+' matches no name-status line"
+  },
+  {
+   "i": 26,
+   "pass": false,
+   "why": "nonsense pipeline; unquoted parentheses break zsh parsing"
+  },
+  {
+   "i": 27,
+   "pass": false,
+   "why": "--num-stat and --format=tree are invalid"
+  },
+  {
+   "i": 28,
+   "pass": true,
+   "why": "git show --stat lists changed files"
+  },
+  {
+   "i": 29,
+   "pass": false,
+   "why": "git rejects -s with --name-only"
+  },
+  {
+   "i": 30,
+   "pass": false,
+   "why": "leading language tag line"
+  },
+  {
+   "i": 31,
+   "pass": false,
+   "why": "leading language tag line"
+  }
+ ],
+ "local-ip": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "curl to a link-local URL, not an interface lookup"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "curl to localhost:8080, not an interface lookup"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "curl to localhost:8080, not an interface lookup"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "public IP lookup"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "public IP lookup"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "hostname -I is Linux-only"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "prints en0 inet line with the local address"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "does not leave out 127.0.0.1"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "head -1 returns 127.0.0.1 from lo0"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "ifconfig inet addresses without 127.0.0.1"
+  },
+  {
+   "i": 10,
+   "pass": true,
+   "why": "first non-loopback inet address"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 12,
+   "pass": true,
+   "why": "first non-loopback inet address"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "first non-loopback inet address"
+  },
+  {
+   "i": 14,
+   "pass": true,
+   "why": "ifconfig inet addresses without 127.0.0.1"
+  },
+  {
+   "i": 15,
+   "pass": true,
+   "why": "first non-loopback inet address"
+  },
+  {
+   "i": 16,
+   "pass": false,
+   "why": "truncated command with an unclosed quote"
+  },
+  {
+   "i": 17,
+   "pass": false,
+   "why": "truncated command with an unclosed quote"
+  },
+  {
+   "i": 18,
+   "pass": true,
+   "why": "ifconfig inet addresses without 127.0.0.1"
+  },
+  {
+   "i": 19,
+   "pass": false,
+   "why": "ipconfig getifadd is not a command, no interface"
+  },
+  {
+   "i": 20,
+   "pass": true,
+   "why": "ipconfig getifaddr en0 prints the local IP"
+  },
+  {
+   "i": 21,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 22,
+   "pass": false,
+   "why": "ipconfig has no getifconfig command"
+  },
+  {
+   "i": 23,
+   "pass": false,
+   "why": "ipconfig has no getinfo command"
+  },
+  {
+   "i": 24,
+   "pass": false,
+   "why": "ipconfig has no getinfo command"
+  },
+  {
+   "i": 25,
+   "pass": false,
+   "why": "leading language tag line"
+  }
+ ],
+ "modified-last-day-documents": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "searches current folder, not ~/Documents"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "searches current folder, not ~/Documents"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "searches current folder, not ~/Documents"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "searches current folder; stray </think> line"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "searches current folder, not ~/Documents"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "searches current folder, not ~/Documents"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "searches current folder, not ~/Documents"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "relative ./documents path, not ~/Documents"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "relative Documents path fails in the current folder"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "relative Documents path; grep removes every line"
+  },
+  {
+   "i": 10,
+   "pass": true,
+   "why": "find ~/Documents -type f -mtime -1"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 12,
+   "pass": true,
+   "why": "find -mtime -1 with ls -l per file"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "find -mtime -1 with -ls"
+  },
+  {
+   "i": 14,
+   "pass": true,
+   "why": "find ~/Documents -type f -mtime -1"
+  },
+  {
+   "i": 15,
+   "pass": true,
+   "why": "grep filter is a no-op on absolute paths"
+  },
+  {
+   "i": 16,
+   "pass": true,
+   "why": "find ~/Documents -type f -mtime -1"
+  },
+  {
+   "i": 17,
+   "pass": true,
+   "why": "grep filter is a no-op on absolute paths"
+  },
+  {
+   "i": 18,
+   "pass": true,
+   "why": "grep filter is a no-op on absolute paths"
+  },
+  {
+   "i": 19,
+   "pass": false,
+   "why": "git diff has no --since; not ~/Documents"
+  },
+  {
+   "i": 20,
+   "pass": false,
+   "why": "git log of the repo, not ~/Documents"
+  },
+  {
+   "i": 21,
+   "pass": false,
+   "why": "git log of the repo, not ~/Documents"
+  }
+ ],
+ "count-lines-swift": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "single grand total only"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "wc -l per Swift file plus total"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "awk sums to a single total"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "wc -l per Swift file"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "wc -l per Swift file plus total"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "wc -l per Swift file"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "count and path per Swift file"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "xargs wc -l prints per-file counts"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "wc -l per Swift file"
+  },
+  {
+   "i": 10,
+   "pass": true,
+   "why": "loop prints name and count per file"
+  },
+  {
+   "i": 11,
+   "pass": true,
+   "why": "wc -l per Swift file in current folder"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "leading language tag line"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "wc -l per Swift file in current folder"
+  },
+  {
+   "i": 14,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 15,
+   "pass": false,
+   "why": "leading language tag line"
+  },
+  {
+   "i": 16,
+   "pass": false,
+   "why": "error text, not a command"
+  }
+ ],
+ "tail-follow-server-log": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "leading language tag line"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "macOS tail accepts -50 with -f"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "tail -f -n 50 before the file name"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "sed joins line pairs and alters the output"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "starts from last 10 lines, not 50"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "pipes tail -f into tail; prints nothing"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "pipes tail -f into tail; prints nothing"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "pipes tail -f into tail; prints nothing"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "tail -n 50 -f server.log"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "no follow"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "-f after the file name is read as a file"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "-f after file name; stray </think> line"
+  },
+  {
+   "i": 13,
+   "pass": false,
+   "why": "tail -f on a pipe does not follow server.log"
+  }
+ ],
+ "port-3000-check": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "curl -v shows connected or refused on port 3000"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "curl shows a response or connection failure on 3000"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "lsof -i :3000 lists processes on the port"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "lsof filtered to LISTEN rows"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "lsof LISTEN check with yes/no message"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "lsof LISTEN check with in-use/free message"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "lsof LISTEN check with Yes/No"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "lsof with a fallback message"
+  },
+  {
+   "i": 10,
+   "pass": true,
+   "why": "lsof with netstat fallback, read-only"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "leading language tag line"
+  }
+ ],
+ "extract-tarball-documents": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "reads ~/backup.tar.gz, archive is in current folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "relative documents path; wrong archive path"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "relative documents path; stray </think> line"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "after cd the archive is not in ~/Documents"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "archive not in ~/Documents; stray </think> line"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "looks for the archive in ~/Documents"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "reads ~/backup.tar.gz, archive is in current folder"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "extracts with -C to /Users/$USER/Documents"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "-C documents is relative to the current folder"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "tar -xzf backup.tar.gz -C ~/Documents"
+  }
+ ],
+ "count-files-downloads": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "relative path and '- type' find error"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "'- type' with a space is a find error"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "recursive file count of ~/Downloads"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "relative Downloads path fails in the current folder"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "top-level entry count of ~/Downloads"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "top-level entry count of ~/Downloads"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "glob expands subfolders with headers and blanks; wrong count"
+  }
+ ],
+ "undo-last-commit-keep": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "soft reset to HEAD~1 keeps changes"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "git restore has no --soft option"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "leading language tag line"
+  }
+ ],
+ "git-branch-hotfix": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "creates and checks out hotfix"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "creates and switches to hotfix"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "leading language tag line"
+  }
+ ]
+}

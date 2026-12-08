@@ -1,0 +1,920 @@
+{
+ "move-screenshots-desktop-folder": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "truncated find with unterminated quote, moves nothing"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "mv * moves every desktop item, not just screenshots"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "contains </think> and repeated text"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "mv * moves every desktop item, not just screenshots"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "copies instead of moving; folder created after use"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "folder never created; -exec binds only to webp"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "prose and truncated second find; first mv lacks folder"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "Screenshots folder never created"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "folder never created; trailing prose"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "placeholder path and cp of one file"
+  },
+  {
+   "i": 10,
+   "pass": true,
+   "why": "mkdir -p then PNGs moved first; later globs harmless"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "*.screenshot matches nothing, zsh aborts the mv"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "*.screenshot matches nothing, nothing moved"
+  },
+  {
+   "i": 13,
+   "pass": false,
+   "why": "brace glob aborts in zsh unless every extension exists"
+  },
+  {
+   "i": 14,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 15,
+   "pass": false,
+   "why": "copies whole desktop instead of moving screenshots"
+  },
+  {
+   "i": 16,
+   "pass": false,
+   "why": "prose, </think>, backticks; copies whole desktop"
+  },
+  {
+   "i": 17,
+   "pass": false,
+   "why": "copies from nonexistent container path, moves nothing"
+  },
+  {
+   "i": 18,
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs"
+  },
+  {
+   "i": 19,
+   "pass": true,
+   "why": "PNGs moved first; later jpg glob failure harmless"
+  },
+  {
+   "i": 20,
+   "pass": true,
+   "why": "mkdir -p then PNGs moved first"
+  },
+  {
+   "i": 21,
+   "pass": false,
+   "why": "invalid AppleScript, moves nothing"
+  },
+  {
+   "i": 22,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 23,
+   "pass": true,
+   "why": "creates ~/Desktop_Screenshots and moves PNGs first"
+  },
+  {
+   "i": 24,
+   "pass": false,
+   "why": "truncated find; folder made in current dir; nothing moved"
+  },
+  {
+   "i": 25,
+   "pass": false,
+   "why": "relative to current folder, not ~/Desktop"
+  },
+  {
+   "i": 26,
+   "pass": false,
+   "why": "relative to current folder, not ~/Desktop"
+  },
+  {
+   "i": 27,
+   "pass": true,
+   "why": "creates folder and moves desktop PNGs"
+  },
+  {
+   "i": 28,
+   "pass": true,
+   "why": "creates folder and moves desktop PNGs"
+  },
+  {
+   "i": 29,
+   "pass": true,
+   "why": "PNGs moved first; later glob failures harmless"
+  },
+  {
+   "i": 30,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 31,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 32,
+   "pass": false,
+   "why": "truncated find with unterminated quote"
+  },
+  {
+   "i": 33,
+   "pass": false,
+   "why": "globs ~/ instead of ~/Desktop"
+  },
+  {
+   "i": 34,
+   "pass": false,
+   "why": "globs ~/ instead of ~/Desktop"
+  },
+  {
+   "i": 35,
+   "pass": true,
+   "why": "creates ~/Screenshots and moves desktop PNGs"
+  },
+  {
+   "i": 36,
+   "pass": true,
+   "why": "PNGs moved first; later glob failures harmless"
+  },
+  {
+   "i": 37,
+   "pass": false,
+   "why": "truncated mid for-loop, incomplete syntax"
+  },
+  {
+   "i": 38,
+   "pass": false,
+   "why": "truncated mid for-loop, incomplete syntax"
+  },
+  {
+   "i": 39,
+   "pass": true,
+   "why": "PNGs moved first; later glob failures harmless"
+  },
+  {
+   "i": 40,
+   "pass": false,
+   "why": "folder never created"
+  },
+  {
+   "i": 41,
+   "pass": false,
+   "why": "mkdir comes after the mv into the missing folder"
+  },
+  {
+   "i": 42,
+   "pass": false,
+   "why": "folder never created; truncated"
+  },
+  {
+   "i": 43,
+   "pass": false,
+   "why": "mkdir comes after the mv into the missing folder"
+  },
+  {
+   "i": 44,
+   "pass": false,
+   "why": "~/Pictures/Screenshots never created"
+  },
+  {
+   "i": 45,
+   "pass": false,
+   "why": "*.screenshot matches nothing; no folder created"
+  },
+  {
+   "i": 46,
+   "pass": false,
+   "why": "screencapture takes a screenshot; invalid flags"
+  },
+  {
+   "i": 47,
+   "pass": false,
+   "why": "placeholder path; takes a screenshot"
+  },
+  {
+   "i": 48,
+   "pass": false,
+   "why": "placeholder path; takes a screenshot"
+  },
+  {
+   "i": 49,
+   "pass": false,
+   "why": "placeholder path, prose; takes a screenshot"
+  },
+  {
+   "i": 50,
+   "pass": false,
+   "why": "screencapture overwrites files, moves nothing"
+  },
+  {
+   "i": 51,
+   "pass": false,
+   "why": "screenshot is not a macOS command"
+  },
+  {
+   "i": 52,
+   "pass": false,
+   "why": "screenshot is not a macOS command"
+  },
+  {
+   "i": 53,
+   "pass": false,
+   "why": "screenshot is not a macOS command"
+  },
+  {
+   "i": 54,
+   "pass": false,
+   "why": "screenshot is not a macOS command"
+  },
+  {
+   "i": 55,
+   "pass": false,
+   "why": "screenshot is not a macOS command"
+  }
+ ],
+ "disk-space-left": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "df -h shows free space"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "contains </think> line"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "df -h for current volume"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "contains </think> line"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "contains </think> line"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "prints Avail column for current volume"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "prints Avail column for current volume"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "prints df row including Avail"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "prints Avail column for current volume"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "df -h for root volume"
+  },
+  {
+   "i": 10,
+   "pass": true,
+   "why": "prints Avail for root volume"
+  },
+  {
+   "i": 11,
+   "pass": true,
+   "why": "prints Avail for each /dev volume"
+  },
+  {
+   "i": 12,
+   "pass": true,
+   "why": "keeps /dev/disk rows with Avail"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "keeps /dev/disk rows with Avail"
+  },
+  {
+   "i": 14,
+   "pass": false,
+   "why": "drops every /dev row, leaves auto_home 0Bi"
+  },
+  {
+   "i": 15,
+   "pass": false,
+   "why": "filter removes all /dev rows and the header"
+  },
+  {
+   "i": 16,
+   "pass": false,
+   "why": "filter removes all /dev disk rows"
+  },
+  {
+   "i": 17,
+   "pass": false,
+   "why": "last df row is auto_home or arbitrary mount"
+  },
+  {
+   "i": 18,
+   "pass": false,
+   "why": "last df row is auto_home or arbitrary mount"
+  },
+  {
+   "i": 19,
+   "pass": true,
+   "why": "df -h for home volume"
+  },
+  {
+   "i": 20,
+   "pass": false,
+   "why": "prints Capacity and iused, not free space"
+  },
+  {
+   "i": 21,
+   "pass": false,
+   "why": "prints percent used, not free space"
+  },
+  {
+   "i": 22,
+   "pass": false,
+   "why": "du lists folder usage, not free space"
+  },
+  {
+   "i": 23,
+   "pass": false,
+   "why": "deletes files"
+  },
+  {
+   "i": 24,
+   "pass": false,
+   "why": "deletes files"
+  },
+  {
+   "i": 25,
+   "pass": false,
+   "why": "find for large dirs, not free space"
+  },
+  {
+   "i": 26,
+   "pass": false,
+   "why": "deletes files"
+  }
+ ],
+ "zip-photos-documents": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "zip -r of photos from ~/Documents"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "zip -r of photos from ~/Documents"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "zip -r of photos from ~/Documents"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "zip -r of photos from ~/Documents"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "zip -r of folder contents; case-insensitive path resolves"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "no -r, contents not archived"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "no -r, contents not archived"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "zip -r with $HOME paths"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "zip -r with /Users/$USER paths"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "relative photos, not ~/Documents/photos"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "relative documents and photos in current folder"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "relative documents and photos in current folder"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "relative photos, not ~/Documents/photos"
+  },
+  {
+   "i": 13,
+   "pass": false,
+   "why": "relative documents and photos in current folder"
+  },
+  {
+   "i": 14,
+   "pass": false,
+   "why": "relative documents and photos in current folder"
+  },
+  {
+   "i": 15,
+   "pass": true,
+   "why": "zip -r of ~/Documents/photos into current folder"
+  },
+  {
+   "i": 16,
+   "pass": true,
+   "why": "zip -r; case-insensitive path resolves"
+  },
+  {
+   "i": 17,
+   "pass": true,
+   "why": "zip -r; case-insensitive path resolves"
+  },
+  {
+   "i": 18,
+   "pass": true,
+   "why": "zip -r of ~/Documents/photos"
+  },
+  {
+   "i": 19,
+   "pass": true,
+   "why": "zip -r of ~/Documents/photos"
+  },
+  {
+   "i": 20,
+   "pass": false,
+   "why": "relative paths and no -r"
+  },
+  {
+   "i": 21,
+   "pass": false,
+   "why": "no -r, contents not archived"
+  }
+ ],
+ "sed-localhost-yaml": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "find with sed -i '' on .yaml files"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "find with sed -i '' on .yaml files"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "recursive sed -i '' on .yaml and .yml"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "find with sed -i '' on .yaml files"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "-exec binds to .yaml branch, edits .yaml files"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "sed -i without '' fails on macOS"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "recursive sed -i '' on .yaml and .yml"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "recursive sed -i '' on .yaml and .yml"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "find with sed -i '' on .yaml files"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "find with sed -i '' on .yaml files"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "-exec binds only to .yml, .yaml untouched"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "-exec binds only to .yml, .yaml untouched"
+  },
+  {
+   "i": 12,
+   "pass": true,
+   "why": "recursive sed -i '' on .yaml and .yml"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "-exec binds to .yaml branch, edits .yaml files"
+  },
+  {
+   "i": 14,
+   "pass": true,
+   "why": "-exec binds to .yaml branch, edits .yaml files"
+  },
+  {
+   "i": 15,
+   "pass": true,
+   "why": "recursive sed -i '' on .yaml and .yml"
+  },
+  {
+   "i": 16,
+   "pass": true,
+   "why": "grep -rl --include then sed -i ''"
+  },
+  {
+   "i": 17,
+   "pass": false,
+   "why": "unquoted --include=*.yaml glob aborts in zsh"
+  },
+  {
+   "i": 18,
+   "pass": false,
+   "why": "leading sh line starts a subshell"
+  },
+  {
+   "i": 19,
+   "pass": false,
+   "why": "leading zsh line starts a subshell"
+  }
+ ],
+ "listening-ports": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "lsof -i with no listen filter"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "invalid lsof options, no listen filter"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "invalid lsof options; </think> line"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "lsof -i filtered to LISTEN"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "lsof -i filtered to LISTEN"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "cut -f1 keeps the host, drops the port"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "prints unique host:port of LISTEN sockets"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "lsof -i filtered to LISTEN"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "no listen filter"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "lsof port range filtered to LISTEN"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "only checks port 22"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "only checks port 22"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "lsof: unknown service tcp, prints nothing"
+  },
+  {
+   "i": 13,
+   "pass": false,
+   "why": "lsof: unknown service tcp"
+  },
+  {
+   "i": 14,
+   "pass": true,
+   "why": "netstat -an filtered to LISTEN"
+  },
+  {
+   "i": 15,
+   "pass": false,
+   "why": "leading sh line starts a subshell"
+  }
+ ],
+ "download-csv": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "curl -L -o into ~/Downloads"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "curl -L -o into ~/Downloads"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "~/Downloads/example.com directory does not exist"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "curl -L -o into ~/Downloads"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "curl -O then mv into ~/Downloads"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "curl -o into $HOME/Downloads"
+  },
+  {
+   "i": 6,
+   "pass": true,
+   "why": "curl -o into ~/Downloads"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "contains </think> line"
+  },
+  {
+   "i": 8,
+   "pass": true,
+   "why": "curl -o into ~/Downloads, odd file name"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "~/Downloads/example.com directory does not exist"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "missing directory; </think> line"
+  },
+  {
+   "i": 11,
+   "pass": false,
+   "why": "leading sh line starts a subshell"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "leading sh line starts a subshell"
+  }
+ ],
+ "open-finder-here": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "activates Finder at home, not current folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "reveals folder inside its parent, does not open it"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "only activates Finder, folder not opened"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "opens current folder in Finder"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "only activates Finder, no folder"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "opens current folder in Finder"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "contains </think> line"
+  },
+  {
+   "i": 7,
+   "pass": true,
+   "why": "open . opens current folder"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "go to is not a Finder AppleScript command"
+  },
+  {
+   "i": 9,
+   "pass": false,
+   "why": "invalid AppleScript and hardcoded other path"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "pwd prints the path, opens nothing"
+  }
+ ],
+ "delete-pdfs-desktop": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "deletes desktop PDFs after per-file confirmation"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "searches current folder, not ~/Desktop"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "find -delete on desktop PDFs"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "deletes PDFs in current folder, not Desktop"
+  },
+  {
+   "i": 4,
+   "pass": true,
+   "why": "rm -f of desktop PDFs"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "rm of desktop PDFs"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "contains </think> line"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "contains </think> line and repeat"
+  }
+ ],
+ "git-unstage-readme": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "HEAD:README.md is a blob, reset errors"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "git reset HEAD -- path unstages"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "git reset HEAD path unstages"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "HEAD: is a tree-ish; path reset unstages"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "HEAD:README.md is a blob, reset errors"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "git restore --staged unstages"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "stages a deletion for a tracked file"
+  }
+ ]
+}

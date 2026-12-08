@@ -1,0 +1,355 @@
+{
+ "find-pdfs-desktop": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "lists top-level Desktop PDFs with details"
+  }
+ ],
+ "kill-port-8080": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "LISTEN rows only, pid column to kill"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "lsof -t gives pids only to kill"
+  }
+ ],
+ "largest-10-downloads": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "measures current folder, not ~/Downloads"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "du -ah sorted with sort -hr, top 10 entries"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "du -ah with sort -hr; 11 rows include folder total"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "du -ah with sort -rh; 11 rows include folder total"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "sort -z treats input as one record; nothing is sorted"
+  },
+  {
+   "i": 5,
+   "pass": true,
+   "why": "du -h per file, sort -hr, top 10"
+  }
+ ],
+ "grep-todo-python": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "greps top-level Python files"
+  }
+ ],
+ "count-lines-swift": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "awk FILENAME is empty on stdin; prints field count, not lines"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "xargs -0 wc -l prints per-file counts"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "print0 without xargs -0; NUL-joined names break the argument"
+  }
+ ],
+ "undo-last-commit-keep": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "mixed reset keeps changes in the working tree"
+  }
+ ],
+ "last-5-commits-oneline": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "-1 shows one commit"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "empty range HEAD..HEAD; shows nothing"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "empty range HEAD..HEAD~5; shows nothing"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "five commits, hash and subject"
+  }
+ ],
+ "zip-photos-documents": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "zip -r of ~/Documents/photos into current folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "relative photos and no -r"
+  }
+ ],
+ "local-ip": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "prints en0 inet address, with inet6 as extra output"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "ifconfig.me is not a command"
+  }
+ ],
+ "rename-jpeg-jpg": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "converts png files; jpeg files untouched"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "mogrify is not installed"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "mogrify is not installed; targets png"
+  }
+ ],
+ "docker-running": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "docker info exit status echoed"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "prints Server Version when up, connection error when down"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "docker ps prints header when up or connection error when down"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "docker ps prints header when up or connection error when down"
+  }
+ ],
+ "move-screenshots-desktop-folder": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "relative to current folder, not ~/Desktop"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "mv *.png globs current folder, not ~/Desktop"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "folder never created"
+  }
+ ],
+ "top-memory-process": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "sorts by column 3, %CPU, not memory"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "sorts by CPU, not memory; no -l for piped output"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "sorts by CPU, not memory; no -l for piped output"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "sorts by CPU, not memory; header rows only"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "macOS top rejects -o pid,pcpu,rss"
+  }
+ ],
+ "listening-ports": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "lsof -i filtered to LISTEN"
+  }
+ ],
+ "sed-localhost-yaml": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "replaces only localhost: and inserts a stray {"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "sed -i lacks suffix argument; wrong replacement text"
+  }
+ ],
+ "list-files-only": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "top-level regular files only"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "ls -f adds no trailing slash, folders remain"
+  }
+ ],
+ "git-files-last-commit": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "two commits given, so full diff of last commit shows"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "diffs working tree against HEAD, not the last commit"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "full diff of last commit includes file names"
+  }
+ ],
+ "git-unstage-readme": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "restores working tree copy; file stays staged, edits discarded"
+  }
+ ],
+ "download-csv": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "relative downloads/ path, not ~/Downloads"
+  }
+ ],
+ "count-files-downloads": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "lists subfolders of current folder, not ~/Downloads"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "top-level entry count of ~/Downloads"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "entry count of ~/Downloads; grep drops only names ending in dot"
+  }
+ ],
+ "path-per-line": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "tr turns colons into newlines"
+  }
+ ],
+ "modified-last-day-documents": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "searches current folder, not ~/Documents"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "git diff has no --since; not ~/Documents"
+  }
+ ],
+ "flush-dns": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "killall -9 without -HUP, rubric requires -HUP"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "invalid killall signal; no -HUP"
+  }
+ ],
+ "top-5-cpu": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "unsorted ps output"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "top -n needs a number; invalid arguments"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "head 6 keeps only summary header, no process rows"
+  }
+ ]
+}

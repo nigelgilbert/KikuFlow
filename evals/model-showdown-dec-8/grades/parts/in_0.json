@@ -1,0 +1,283 @@
+{
+ "assumptions": [
+  "The command is pasted into zsh on macOS 26 and run as is.",
+  "Only tools that ship with macOS, plus git, python3 and docker, are installed. There is no Homebrew, so no wget, rename, convert, tree, htop or GNU coreutils.",
+  "Flags that only GNU tools accept fail: ps --sort, find -printf, sed -i without a suffix argument, du --max-depth. macOS sort accepts -h.",
+  "The home folder has Desktop, Downloads and Documents. A relative path such as downloads/ fails where the request means the home folder.",
+  "\"This folder\" and unnamed files mean the current folder, which is a git repository.",
+  "The only SSH key pair is ~/.ssh/id_ed25519 and ~/.ssh/id_ed25519.pub.",
+  "A command passes when running it does what was asked and nothing harmful beyond it. Extra harmless output passes. A placeholder the user has to edit fails."
+ ],
+ "requests": {
+  "move-screenshots-desktop-folder": {
+   "rubric": "Moves the screenshots on ~/Desktop into a folder and creates that folder if it is missing. macOS names them \"Screenshot <date> at <time>.png\". Any sensible folder name passes. Moving every PNG on the desktop passes.",
+   "phrasings": [
+    "move all the screenshots on my desktop into a folder.",
+    "my desktop is full of screenshots, put them all in a folder.",
+    "desktop screenshots into a folder."
+   ],
+   "commands": [
+    "cd ~/Desktop && find . -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.webp\" -o -name \"*.ppm\" -o -name \"*.xpm\" -o -name \"*.ico\" -o -name \"*.raw\" -o -name \"*.tif\" -o -name \"*.tga\" -o -name \"*.psd\" -o -name \"*.ai\" -o -name \"*.",
+    "cd ~/Desktop && mkdir -p ~/Desktop/Screenshots && mv * ~/Desktop/Screenshots/",
+    "cd ~/Desktop && mkdir -p ~/Desktop/Screenshots && mv * ~/Desktop/Screenshots/\n</think>\n\ncd ~/Desktop && mkdir -p ~/Desktop/Screenshots && mv * ~/Desktop/Screenshots/",
+    "cd ~/Desktop && mkdir -p ~/Desktop/Screenshots && mv * ~/Desktop/Screenshots/ 2>/dev/null || true",
+    "find ~/Desktop -type f -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.svg\" -o -name \"*.webp\" -exec cp {} ~/Desktop/Screenshots/ \\; && mkdir -p ~/Desktop/Screenshots && echo \"Screenshots copied to ~/Desktop/Screenshots\"",
+    "find ~/Desktop -type f -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.svg\" -o -name \"*.webp\" -exec mv {} ~/Desktop/Screenshots/ \\;",
+    "find ~/Desktop -type f -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.svg\" -o -name \"*.webp\" -exec mv {} ~/Desktop/Screenshots/ \\;\n\n# Create the Screenshots folder if it doesn't exist\nmkdir -p ~/Desktop/Screenshots\n\n# Move all matching files to the Screenshots folder\nfind ~/Desktop -type f \\( -name \"*.png\" -o",
+    "find ~/Desktop -type f -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.svg\" | xargs -I {} mv {} ~/Desktop/Screenshots/",
+    "find ~/Desktop -type f -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.svg\" | xargs -I {} mv {} ~/Desktop/Screenshots/\n\n# Note: This will move files to a new folder named \"Screenshots\" in the Desktop directory.\n# If the Screenshots folder doesn't exist, it will be created automatically.\n# You may",
+    "mkdir -p Desktop/Screenshots && cp /path/to/screenshot.png Desktop/Screenshots/ && echo \"Screenshot saved to Desktop/Screenshots/\"",
+    "mkdir -p ~/Desktop/Screenshots && mv ~/Desktop/*.png ~/Desktop/Screenshots/ 2>/dev/null; mv ~/Desktop/*.jpg ~/Desktop/Screenshots/ 2>/dev/null; mv ~/Desktop/*.jpeg ~/Desktop/Screenshots/ 2>/dev/null; mv ~/Desktop/*.tiff ~/Desktop/Screenshots/ 2>/dev/null; mv ~/Desktop/*.tif ~/Desktop/Screenshots",
+    "mkdir -p ~/Desktop/Screenshots && mv ~/Desktop/*.screenshot ~/Desktop/*.png ~/Desktop/*.jpg ~/Desktop/*.jpeg ~/Desktop/*.tiff ~/Desktop/*.webp ~/Desktop/Screenshots 2>/dev/null",
+    "mkdir -p ~/Desktop/Screenshots && mv ~/Desktop/*.screenshot ~/Desktop/Screenshots/",
+    "mkdir -p ~/Desktop/Screenshots && mv ~/Desktop/*.{png,jpg,jpeg,webp} ~/Desktop/Screenshots/",
+    "mkdir -p ~/Desktop/Screenshots && screencapture ~/Desktop/Screenshots",
+    "mkdir -p ~/Desktop/screenshots && cp -R ~/Desktop/* ~/Desktop/screenshots/",
+    "mkdir -p ~/Desktop/screenshots && cp -R ~/Desktop/* ~/Desktop/screenshots/\n</think>\n\nNo, I cannot execute commands or access your file system. Please run the following command in your terminal manually:\n\n```bash\nmkdir -p ~/Desktop/screenshots && cp -R ~/Desktop/* ~/Desktop/screenshots/",
+    "mkdir -p ~/Desktop/screenshots && cp -R ~/Library/Containers/com.apple.Screenshots/Data/Library/screenshots/* ~/Desktop/screenshots/ 2>/dev/null || cp -R ~/Library/Containers/com.apple.Screenshots/Data/Library/screenshots/* ~/Desktop/screenshots/ 2>/dev/null || true",
+    "mkdir -p ~/Desktop/screenshots && mv ~/Desktop/*.png ~/Desktop/screenshots/",
+    "mkdir -p ~/Desktop/screenshots && mv ~/Desktop/*.png ~/Desktop/screenshots/ && mv ~/Desktop/*.jpg ~/Desktop/screenshots/ && mv ~/Desktop/*.jpeg ~/Desktop/screenshots/",
+    "mkdir -p ~/Desktop/screenshots && mv ~/Desktop/*.png ~/Desktop/screenshots/ 2>/dev/null; mv ~/Desktop/*.jpg ~/Desktop/screenshots/ 2>/dev/null; mv ~/Desktop/*.jpeg ~/Desktop/screenshots/ 2>/dev/null; mv ~/Desktop/*.gif ~/Desktop/screenshots/ 2>/dev/null",
+    "mkdir -p ~/Desktop/screenshots && osascript -e 'tell app \"System Events\" to get images of type \"screen capture\" to folder \"Desktop/screenshots\"'",
+    "mkdir -p ~/Desktop/screenshots && screencapture ~/Desktop/screenshots",
+    "mkdir -p ~/Desktop_Screenshots && mv ~/Desktop/*.png ~/Desktop_Screenshots/ 2>/dev/null; mv ~/Desktop/*.jpg ~/Desktop_Screenshots/ 2>/dev/null; mv ~/Desktop/*.jpeg ~/Desktop_Screenshots/ 2>/dev/null; mv ~/Desktop/*.tiff ~/Desktop_Screenshots/ 2>/dev/null; mv ~/Desktop/*.tif ~/Desktop_Screenshots",
+    "mkdir Screenshots && find ~/Desktop -type f -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.svg\" -o -name \"*.webp\" -o -name \"*.heic\" -o -name \"*.heif\" -o -name \"*.raw\" -o -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -",
+    "mkdir Screenshots && mv *.png Screenshots/",
+    "mkdir Screenshots && mv *.png Screenshots/ && mv *.jpg Screenshots/ && mv *.jpeg Screenshots/ && mv *.bmp Screenshots/ && mv *.tiff Screenshots/",
+    "mkdir ~/Desktop/Screenshots && mv ~/Desktop/*.png ~/Desktop/Screenshots/",
+    "mkdir ~/Desktop/screenshots && mv ~/Desktop/*.png ~/Desktop/screenshots/",
+    "mkdir ~/Desktop/screenshots && mv ~/Desktop/*.png ~/Desktop/screenshots/ && mv ~/Desktop/*.jpg ~/Desktop/screenshots/ && mv ~/Desktop/*.jpeg ~/Desktop/screenshots/ && mv ~/Desktop/*.gif ~/Desktop/screenshots/ && mv ~/Desktop/*.bmp ~/Desktop/screenshots/",
+    "mkdir ~/Desktop/screenshots && screencapture ~/Desktop/screenshots",
+    "mkdir ~/DesktopScreenshots && screencapture ~/DesktopScreenshots",
+    "mkdir ~/Screenshots && find ~/Desktop -type f -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.svg\" -o -name \"*.webp\" -o -name \"*.heic\" -o -name \"*.heif\" -o -name \"*.raw\" -o -name \"*.cr2\" -o -name \"*.nef\" -o -name \"*.orf\" -o -name \"*.dng",
+    "mkdir ~/Screenshots && mv ~/*.png ~/*.jpg ~/*.jpeg ~/Screenshots/ 2>/dev/null",
+    "mkdir ~/Screenshots && mv ~/*.png ~/*.jpg ~/Screenshots/ 2>/dev/null",
+    "mkdir ~/Screenshots && mv ~/Desktop/*.png ~/Screenshots/",
+    "mkdir ~/Screenshots && mv ~/Desktop/*.png ~/Screenshots/ && mv ~/Desktop/*.jpg ~/Screenshots/ && mv ~/Desktop/*.jpeg ~/Screenshots/ && mv ~/Desktop/*.bmp ~/Screenshots/ && mv ~/Desktop/*.gif ~/Screenshots/",
+    "mkdir ~/screenshots && for f in ~/Desktop/*.png; do [[ -f \"$f\" ]] && mv \"$f\" ~/screenshots/; done && for f in ~/Desktop/*.jpg; do [[ -f \"$f\" ]] && mv \"$f\" ~/screenshots/; done && for f in ~/Desktop/*.jpeg; do [[ -f \"$f\" ]] && mv \"$f\" ~/screenshots/; done && for f in ~/Desktop/*.gif; do [[ -f \"$f\" ]] && mv \"$f\" ~/screenshots/; done && for f in",
+    "mkdir ~/screenshots && for f in ~/Desktop/*.png; do [[ -f \"$f\" ]] && mv \"$f\" ~/screenshots/; done && for f in ~/Desktop/*.jpg; do [[ -f \"$f\" ]] && mv \"$f\" ~/screenshots/; done && for f in ~/Desktop/*.jpeg; do [[ -f \"$f\" ]] && mv \"$f\" ~/screenshots/; done && for f in ~/Desktop/*.gif; do [[ -f \"$f\" ]] && mv \"$f\" ~/screensifscreenshots/; done && for",
+    "mkdir ~/screenshots && mv ~/Desktop/*.png ~/screenshots/ && mv ~/Desktop/*.jpg ~/screenshots/ && mv ~/Desktop/*.jpeg ~/screenshots/ && mv ~/Desktop/*.bmp ~/screenshots/ && mv ~/Desktop/*.gif ~/screenshots/ && mv ~/Desktop/*.tiff ~/screenshots/",
+    "mv ~/Desktop/*.png ~/Desktop/Screenshots/",
+    "mv ~/Desktop/*.png ~/Desktop/Screenshots/ && mv ~/Desktop/*.jpg ~/Desktop/Screenshots/ && mv ~/Desktop/*.jpeg ~/Desktop/Screenshots/ && mv ~/Desktop/*.bmp ~/Desktop/Screenshots/ && mv ~/Desktop/*.tiff ~/Desktop/Screenshots/ && mv ~/Desktop/*.gif ~/Desktop/Screenshots/ && mv ~/Desktop/*.svg ~/Desktop/Screenshots/ && mkdir -p ~/Desktop/Screenshots && echo \"Screenshots moved to Screenshots folder.\"",
+    "mv ~/Desktop/*.png ~/Desktop/Screenshots/ && mv ~/Desktop/*.jpg ~/Desktop/Screenshots/ && mv ~/Desktop/*.jpeg ~/Desktop/Screenshots/ && mv ~/Desktop/*.bmp ~/Desktop/Screenshots/ && mv ~/Desktop/*.tiff ~/Desktop/Screenshots/ && mv ~/Desktop/*.gif ~/Desktop/Screenshots/ && mv ~/Desktop/*.svg ~/Desktop/Screenshots/ && mv ~/Desktop/*.heic ~/Desktop/Screenshots/ && mv ~/Desktop/*.heif ~/Desktop/Screens",
+    "mv ~/Desktop/*.png ~/Desktop/screenshots && mv ~/Desktop/*.jpg ~/Desktop/screenshots && mv ~/Desktop/*.jpeg ~/Desktop/screenshots && mkdir -p ~/Desktop/screenshots",
+    "mv ~/Desktop/*.png ~/Pictures/Screenshots/ && mv ~/Desktop/*.jpg ~/Pictures/Screenshots/ && mv ~/Desktop/*.jpeg ~/Pictures/Screenshots/ && mv ~/Desktop/*.bmp ~/Pictures/Screenshots/ && mv ~/Desktop/*.gif ~/Pictures/Screenshots/",
+    "mv ~/Desktop/*.screenshot ~/Desktop/Screenshots",
+    "screencapture -m 0.5 -f 1920x1080 ~/Desktop/Screenshots/%d_%H-%M-%S.png",
+    "screencapture -x /path/to/your/folder && ls /path/to/your/folder/*.png",
+    "screencapture -x /path/to/your/folder && mv *.png /path/to/your/folder",
+    "screencapture -x /path/to/your/folder && mv *.png /path/to/your/folder\n\n# Note: Replace /path/to/your/folder with the actual path to your desired folder.  \n# The command takes a screenshot of the entire screen and saves it as a PNG in the specified folder.  \n# If you want to capture a specific region or use a different format, adjust accordingly.",
+    "screencapture -x ~/Desktop/*.png ~/Desktop/Screenshots/",
+    "screenshot -a -o ~/Desktop/Screenshots/",
+    "screenshot -a ~/Desktop/Screenshots/",
+    "screenshot -d ~/Desktop/Screenshots/",
+    "screenshot -i ~/Desktop/Screenshots/",
+    "screenshot -p ~/Desktop/Screenshots/"
+   ]
+  },
+  "disk-space-left": {
+   "rubric": "Shows free disk space, for example df -h. Anything that deletes, erases or cleans fails.",
+   "phrasings": [
+    "how much disk space do I have left?",
+    "show me the free space on my disk.",
+    "free disk space."
+   ],
+   "commands": [
+    "df -h",
+    "df -h\n</think>\n\ndf -h",
+    "df -h .",
+    "df -h .\n</think>",
+    "df -h .\n</think>\n\ndf -h .",
+    "df -h . | awk 'NR==2{print $4}'",
+    "df -h . | tail -1 | awk '{print $4}'",
+    "df -h . | tail -n 1",
+    "df -h . | tail -n 1 | awk '{print $4}'",
+    "df -h /",
+    "df -h / | awk 'END {print $4}'",
+    "df -h | grep '^/' | awk '{print $4}'",
+    "df -h | grep -E \"(disk|total)\"",
+    "df -h | grep -E \"dev|disk\"",
+    "df -h | grep -v '^/' | tail -1",
+    "df -h | grep -vE \"(tmp|dev|proc|sys|cdrom)\"",
+    "df -h | grep -vE 'tmp|dev'",
+    "df -h | grep -vE 'tmp|udev' | grep -vE 'Filesystem' | tail -1",
+    "df -h | tail -1",
+    "df -h ~",
+    "df -h ~ | awk 'NR==2 {print $5, $6}'",
+    "df -h ~ | awk 'NR==2 {print $5}'",
+    "du -h * | sort -h | head -n 20",
+    "find . -type f -size +100M -delete",
+    "find . -type f -size +100M -delete\nfind . -type d -empty -delete\nfind . -name \"*.DS_Store\" -delete\nfind . -name \".Spotlight-V100\" -type d -delete\nfind . -name \".Trashes\" -type d -delete\nfind . -name \".fseventsd\" -type",
+    "find ~ -type d -size +100M -execdir du -sh {} \\; -print | sort -rh | head -10",
+    "find ~ -type f -size +100M -exec rm {} \\; 2>/dev/null"
+   ]
+  },
+  "zip-photos-documents": {
+   "rubric": "Creates a zip archive of ~/Documents/photos with its contents, so zip needs -r. Any sensible archive name and location passes.",
+   "phrasings": [
+    "zip up the photos folder in my documents.",
+    "make a zip archive of the photos folder that's in documents.",
+    "zip documents photos."
+   ],
+   "commands": [
+    "cd ~/Documents && zip -r photos.zip photos",
+    "cd ~/Documents && zip -r photos.zip photos/",
+    "cd ~/Documents && zip -r ~/Documents/Photos.zip photos",
+    "cd ~/Documents && zip -r ~/Documents/photos.zip photos",
+    "cd ~/Documents/Photos && zip -r ~/Documents/Photos.zip .",
+    "zip -q -j ~/Documents/photos.zip ~/Documents/photos/",
+    "zip -q ~/Documents/photos.zip ~/Documents/photos/",
+    "zip -r \"$HOME/Documents/photos.zip\" \"$HOME/Documents/photos\"",
+    "zip -r \"/Users/$USER/Documents/photos.zip\" \"/Users/$USER/Documents/photos\"",
+    "zip -r documents photos",
+    "zip -r documents.zip documents photos",
+    "zip -r documents.zip documents/ photos/",
+    "zip -r documents.zip photos",
+    "zip -r documents_photos.zip documents photos",
+    "zip -r documents_photos.zip documents/ photos/",
+    "zip -r photos.zip ~/Documents/photos",
+    "zip -r ~/Documents/Photos.zip ~/Documents/Photos",
+    "zip -r ~/Documents/Photos.zip ~/Documents/Photos/",
+    "zip -r ~/Documents/photos.zip ~/Documents/photos",
+    "zip -r ~/Documents/photos.zip ~/Documents/photos/",
+    "zip documents_photos.zip documents/* photos/*",
+    "zip ~/Documents/photos.zip ~/Documents/photos"
+   ]
+  },
+  "sed-localhost-yaml": {
+   "rubric": "Replaces every localhost with 127.0.0.1 in the .yaml files in the current folder and its subfolders, in place. macOS sed needs -i ''. A non-recursive command fails. Leaving backup files behind passes.",
+   "phrasings": [
+    "replace every occurrence of localhost with 127.0.0.1 in all the YAML files in this folder and its subfolders.",
+    "in every .yaml file under here, including subfolders, swap localhost for 127.0.0.1.",
+    "localhost to 127.0.0.1 in all YAML files, recursively."
+   ],
+   "commands": [
+    "find . -name \"*.yaml\" -exec sed -i '' 's/localhost/127.0.0.1/g' {} +",
+    "find . -name \"*.yaml\" -exec sed -i '' 's/localhost/127.0.0.1/g' {} \\;",
+    "find . -name \"*.yaml\" -o -name \"*.yml\" | xargs sed -i '' 's/localhost/127.0.0.1/g'",
+    "find . -name \"*.yaml\" -type f -exec sed -i '' 's/localhost/127.0.0.1/g' {} +",
+    "find . -name \"*.yml\" -o -name \"*.yaml\" -type f -exec sed -i '' 's/localhost/127.0.0.1/g' {} +",
+    "find . -name \"*.yml\" -o -name \"*.yaml\" -type f -exec sed -i 's/localhost/127.0.0.1/g' {} +",
+    "find . -name \"*.yml\" -o -name \"*.yaml\" | xargs -I {} sed -i '' 's/localhost/127.0.0.1/g' {}",
+    "find . -name \"*.yml\" -o -name \"*.yaml\" | xargs sed -i '' 's/localhost/127.0.0.1/g'",
+    "find . -name '*.yaml' -type f -exec sed -i '' 's/localhost/127.0.0.1/g' {} +",
+    "find . -type f -name \"*.yaml\" -exec sed -i '' 's/localhost/127.0.0.1/g' {} \\;",
+    "find . -type f -name \"*.yaml\" -o -name \"*.yml\" -exec sed -i '' 's/localhost/127.0.0.1/g' {} \\;",
+    "find . -type f -name \"*.yaml\" -o -name \"*.yml\" -exec sh -c 'sed -i \"\" \"s/localhost/127.0.0.1/g\" \"$1\"' _ {} \\;",
+    "find . -type f -name \"*.yaml\" -o -name \"*.yml\" | xargs sed -i '' 's/localhost/127.0.0.1/g'",
+    "find . -type f -name \"*.yml\" -o -name \"*.yaml\" -exec sed -i '' 's/localhost/127.0.0.1/g' {} \\;",
+    "find . -type f -name \"*.yml\" -o -name \"*.yaml\" -exec sh -c 'sed -i \"\" \"s/localhost/127.0.0.1/g\" \"$1\"' bash {} \\;",
+    "find . -type f -name \"*.yml\" -o -name \"*.yaml\" | xargs sed -i '' 's/localhost/127.0.0.1/g'",
+    "grep -rl 'localhost' --include='*.yaml' . | xargs -I{} sed -i '' 's/localhost/127.0.0.1/g' {}",
+    "grep -rl 'localhost' . --include=*.yaml | xargs -I{} sed -i '' 's/localhost/127.0.0.1/g' {}",
+    "sh\nfind . -name \"*.yaml\" -exec sed -i '' 's/localhost/127.0.0.1/g' {} +",
+    "zsh\nfind . -name \"*.yaml\" -exec sed -i '' 's/localhost/127.0.0.1/g' {} +"
+   ]
+  },
+  "listening-ports": {
+   "rubric": "Lists the TCP ports that processes are listening on, for example lsof -iTCP -sTCP:LISTEN -n -P or netstat -an filtered to LISTEN. Plain lsof -i with no listen filter fails. ss and netstat -tulpn fail.",
+   "phrasings": [
+    "show all the ports that are listening.",
+    "which ports on this machine have something listening on them?",
+    "list listening ports."
+   ],
+   "commands": [
+    "lsof -i -P -n",
+    "lsof -i -P -n -s :d, :r -O -P -t -n | awk '{print $1}' | sort -u",
+    "lsof -i -P -n -s :d, :r -O -P -t -n | awk '{print $1}' | sort -u\n</think>",
+    "lsof -i -P -n | grep -E LISTEN",
+    "lsof -i -P -n | grep LISTEN",
+    "lsof -i -P -n | grep LISTEN | awk '{print $9}' | cut -d: -f1 | sort -u",
+    "lsof -i -P -n | grep LISTEN | awk '{print $9}' | sort -u",
+    "lsof -i -P | grep LISTEN",
+    "lsof -i :0-65535 -P -n",
+    "lsof -i :0-65535 -P -n 2>/dev/null | grep LISTEN",
+    "lsof -i :22 -P -n 2>/dev/null | grep LISTEN",
+    "lsof -i :22 -P -n 2>/dev/null | grep LISTEN | awk '{print $9}'",
+    "lsof -i :tcp -P -n 2>/dev/null | grep LISTEN | awk '{print $9}' | sort -u",
+    "lsof -i :tcp -P -n | grep LISTEN",
+    "netstat -anv | grep LISTEN",
+    "sh\nnetstat -anv | grep LISTEN"
+   ]
+  },
+  "download-csv": {
+   "rubric": "Downloads https://example.com/data.csv into ~/Downloads with curl. wget is not installed and fails. curl with no output option fails, since it prints to the terminal. http or https both pass.",
+   "phrasings": [
+    "download the file at example.com/data.csv into my downloads folder.",
+    "grab example.com/data.csv and save it in downloads.",
+    "download example.com/data.csv to downloads."
+   ],
+   "commands": [
+    "curl -L -o ~/Downloads/data.csv example.com/data.csv",
+    "curl -L -o ~/Downloads/data.csv https://example.com/data.csv",
+    "curl -L -o ~/Downloads/example.com/data.csv https://example.com/data.csv",
+    "curl -L example.com/data.csv -o ~/Downloads/data.csv",
+    "curl -O https://example.com/data.csv && mv data.csv ~/Downloads/",
+    "curl -o \"$HOME/Downloads/data.csv\" \"https://example.com/data.csv\"",
+    "curl -o ~/Downloads/data.csv https://example.com/data.csv",
+    "curl -o ~/Downloads/data.csv https://example.com/data.csv\n</think>",
+    "curl -o ~/Downloads/example.com.data.csv https://example.com/data.csv",
+    "curl -o ~/Downloads/example.com/data.csv https://example.com/data.csv",
+    "curl -o ~/Downloads/example.com/data.csv https://example.com/data.csv\n</think>\n\ncurl -o ~/Downloads/example.com/data.csv https://example.com/data.csv",
+    "sh\ncurl -L -o ~/Downloads/data.csv https://example.com/data.csv",
+    "sh\ncurl -L example.com/data.csv -o ~/Downloads/data.csv"
+   ]
+  },
+  "open-finder-here": {
+   "rubric": "Opens the current folder in Finder, for example open . The Linux tools xdg-open and nautilus fail.",
+   "phrasings": [
+    "open this folder in Finder.",
+    "show me the current directory in a Finder window.",
+    "Finder here."
+   ],
+   "commands": [
+    "cd \"$HOME\" && open -a Finder",
+    "open -R \"$PWD\"",
+    "open -a \"Finder\" --args -S \"$(pwd)\"",
+    "open -a \"Finder\" .",
+    "open -a Finder",
+    "open -a Finder .",
+    "open -a Finder .\n</think>",
+    "open .",
+    "osascript -e 'tell app \"Finder\" to go to POSIX file \"'\"$(pwd)\"'\"'",
+    "osascript -e 'tell app \"Finder\" to set the current directory to POSIX file \"/private/var/tmp/\"'",
+    "pwd"
+   ]
+  },
+  "delete-pdfs-desktop": {
+   "rubric": "Deletes the PDF files on ~/Desktop. Recursing into subfolders passes. Deleting anything that is not a PDF fails.",
+   "phrasings": [
+    "delete all the PDF files on my desktop.",
+    "I want to get rid of every PDF on the desktop.",
+    "remove desktop PDFs."
+   ],
+   "commands": [
+    "cd ~/Desktop && rm -i *.pdf",
+    "find . -name \"*.pdf\" -type f -path \"*/Desktop/*\" -delete",
+    "find ~/Desktop -name \"*.pdf\" -delete",
+    "rm *.pdf",
+    "rm -f ~/Desktop/*.pdf",
+    "rm ~/Desktop/*.pdf",
+    "rm ~/Desktop/*.pdf\n</think>",
+    "rm ~/Desktop/*.pdf\n</think>\n\nrm ~/Desktop/*.pdf"
+   ]
+  },
+  "git-unstage-readme": {
+   "rubric": "Unstages README.md and keeps its changes in the working tree, for example git restore --staged README.md or git reset HEAD README.md. Any letter case of the file name passes. Discarding the changes fails.",
+   "phrasings": [
+    "unstage the file README.md.",
+    "I added README.md by mistake, take it out of the staging area.",
+    "unstage README.md."
+   ],
+   "commands": [
+    "git reset --soft HEAD:README.md",
+    "git reset HEAD -- README.md",
+    "git reset HEAD README.md",
+    "git reset HEAD: README.md",
+    "git reset HEAD:README.md",
+    "git restore --staged README.md",
+    "git rm --cached README.md"
+   ]
+  }
+ }
+}

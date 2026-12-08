@@ -1,0 +1,350 @@
+{
+ "kill-port-8080": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "stray - argument; header PID passed to kill"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "kills by pid from lsof -t"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "header skipped, pid column to kill"
+  }
+ ],
+ "tail-follow-server-log": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "reads /server.log at the root, file is in the current folder"
+  }
+ ],
+ "count-lines-swift": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "wc -l per Swift file plus total, sorted by count"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "loop prints wc -l per file"
+  },
+  {
+   "i": 2,
+   "pass": true,
+   "why": "loop prints name and wc -l per file"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "loop prints name and count per file"
+  }
+ ],
+ "zip-photos-documents": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "zip -r of the photos contents, archive saved inside the folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "relative documents path, not ~/Documents/photos"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "relative documents and photos in current folder"
+  }
+ ],
+ "docker-running": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "docker ps prints its header when up or a connection error when down"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "no process is named exactly Docker on macOS, always says not running"
+  }
+ ],
+ "copy-ssh-pubkey": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "names id_rsa.pub, which does not exist"
+  }
+ ],
+ "move-screenshots-desktop-folder": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "creates the folder, moves nothing"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "creates the folder, moves nothing"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs"
+  },
+  {
+   "i": 4,
+   "pass": false,
+   "why": "creates the folder, moves nothing"
+  },
+  {
+   "i": 5,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 6,
+   "pass": false,
+   "why": "creates the folder, moves nothing"
+  },
+  {
+   "i": 7,
+   "pass": false,
+   "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  {
+   "i": 8,
+   "pass": false,
+   "why": "creates the folder, moves nothing"
+  },
+  {
+   "i": 9,
+   "pass": true,
+   "why": "creates screenshots in the current folder and moves desktop PNGs into it"
+  },
+  {
+   "i": 10,
+   "pass": false,
+   "why": "creates the folder, moves nothing"
+  },
+  {
+   "i": 11,
+   "pass": true,
+   "why": "creates folder and moves desktop PNGs"
+  },
+  {
+   "i": 12,
+   "pass": false,
+   "why": "creates the folder, moves nothing"
+  },
+  {
+   "i": 13,
+   "pass": true,
+   "why": "creates ~/Screenshots and moves desktop PNGs"
+  }
+ ],
+ "listening-ports": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "stray - argument; no listen filter"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "--P is not an lsof option; no listen filter"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "--P and stray - are invalid lsof arguments"
+  }
+ ],
+ "list-files-only": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "lists the home folder, not the current folder"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "grep -v '^.' removes every line"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "ls -a adds no trailing slash, folders remain"
+  },
+  {
+   "i": 3,
+   "pass": true,
+   "why": "ls -p with folders filtered out, names joined on one line"
+  }
+ ],
+ "git-files-last-commit": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "xargs passes the hash and subject as one revision, git show errors"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "--p is an ambiguous option abbreviation, git log errors"
+  }
+ ],
+ "download-csv": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "saves in the current folder, not ~/Downloads"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "curl -O then mv into ~/Downloads"
+  },
+  {
+   "i": 2,
+   "pass": false,
+   "why": "saves in the current folder, not ~/Downloads"
+  },
+  {
+   "i": 3,
+   "pass": false,
+   "why": "invalid -C offset; relative downloads path read as a URL"
+  }
+ ],
+ "path-per-line": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "a literal path, not a command that prints PATH"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "literal paths run as commands, prints no PATH"
+  }
+ ],
+ "open-finder-here": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "second line . is the source builtin with no argument, an error"
+  }
+ ],
+ "modified-last-day-documents": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "find -mtime -1 with stat date and name per file"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "git log of the repo, not ~/Documents"
+  }
+ ],
+ "find-pdfs-desktop": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "find rejects the stray -1 and - arguments"
+  }
+ ],
+ "delete-pdfs-desktop": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "find rejects the stray - argument, deletes nothing"
+  }
+ ],
+ "grep-todo-python": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "searches every file, not limited to Python"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "searches every file; placeholder path line"
+  }
+ ],
+ "mkdir-scratch-cd": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "creates the folder, no cd"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "both pasted lines run: creates ~/Desktop/scratch and enters it"
+  }
+ ],
+ "last-5-commits-oneline": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "five commits, one line each with date and author"
+  },
+  {
+   "i": 1,
+   "pass": true,
+   "why": "five commits, one line each with date"
+  }
+ ],
+ "top-memory-process": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  {
+   "i": 1,
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  }
+ ],
+ "clipboard-to-notes": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "$CLIPBOARD is unset, appends an empty line"
+  }
+ ],
+ "kill-node-processes": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "pgrep -f matches any command line containing node"
+  }
+ ],
+ "chmod-deploy": [
+  {
+   "i": 0,
+   "pass": false,
+   "why": "also runs deploy.sh, beyond the request"
+  }
+ ],
+ "largest-10-downloads": [
+  {
+   "i": 0,
+   "pass": true,
+   "why": "sort -hr on the size column, largest first, top 10"
+  }
+ ]
+}
