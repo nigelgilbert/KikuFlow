@@ -4,7 +4,8 @@ import Carbon.HIToolbox
 /// The text with a space in front when it would otherwise run on from what precedes the caret.
 func spaced(_ text: String, after preceding: String) -> String {
     guard let last = preceding.last, let first = text.first,
-          !last.isWhitespace, !first.isWhitespace, !"([{“‘".contains(last)
+          !last.isWhitespace, !first.isWhitespace,
+          !"([{“‘@/".contains(last), !".,;:!?)]}”’".contains(first)
     else { return text }
     return " " + text
 }
@@ -18,7 +19,7 @@ private func characterBeforeCaret(in input: AXUIElement, selection: AXValue) -> 
     if let parameter = AXValueCreate(.cfRange, &before),
        AXUIElementCopyParameterizedAttributeValue(
            input, kAXStringForRangeParameterizedAttribute as CFString, parameter, &found) == .success,
-       let character = found as? String {
+       let character = found as? String, !character.isEmpty {
         return character
     }
     // Some apps only hand over the whole value.
@@ -31,10 +32,14 @@ private func characterBeforeCaret(in input: AXUIElement, selection: AXValue) -> 
 /// Ask the frontmost app to report its text inputs to Accessibility.
 @MainActor func exposeTextInputs() {
     guard let app = NSWorkspace.shared.frontmostApplication else { return }
-    let element = AXUIElementCreateApplication(app.processIdentifier)
-    AXUIElementSetMessagingTimeout(element, 0.25)
-    // Electron apps build their accessibility tree only once a client sets this attribute.
-    AXUIElementSetAttributeValue(element, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+    let pid = app.processIdentifier
+    // The caller is the hotkey tap, which holds the key event until it returns.
+    DispatchQueue.global(qos: .userInitiated).async {
+        let element = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(element, 0.25)
+        // Electron apps build their accessibility tree only once a client sets this attribute.
+        AXUIElementSetAttributeValue(element, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+    }
 }
 
 @MainActor func paste(_ text: String) {
@@ -47,8 +52,11 @@ private func characterBeforeCaret(in input: AXUIElement, selection: AXValue) -> 
         && AXUIElementCopyAttributeValue(
             focused as! AXUIElement, kAXSelectedTextRangeAttribute as CFString, &range) == .success
 
-    let text = !restore ? text : spaced(
-        text, after: characterBeforeCaret(in: focused as! AXUIElement, selection: range as! AXValue))
+    var preceding = ""
+    if restore, let range {
+        preceding = characterBeforeCaret(in: focused as! AXUIElement, selection: range as! AXValue)
+    }
+    let text = spaced(text, after: preceding)
 
     let pasteboard = NSPasteboard.general
     let saved = !restore ? [] : pasteboard.pasteboardItems?.map { item in

@@ -9,6 +9,9 @@ import Testing
     (" ", "world", "world"),         // already spaced
     ("\n", "world", "world"),        // start of a line
     ("(", "world", "world"),         // just inside a bracket
+    ("@", "john", "john"),           // a mention
+    ("~/", "projects", "projects"),  // a path
+    ("hello", ", world", ", world"), // the dictation starts with closing punctuation
     ("o", " world", " world"),       // the dictation brings its own space
     ("o", "", ""),
 ])
