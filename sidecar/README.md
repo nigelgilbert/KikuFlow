@@ -16,7 +16,7 @@ It uses the `uv` beside it, which `app/bundle.sh` copies into the bundle, or els
 "$HOME/Library/Application Support/KikuFlow/venv/bin/kiku-sidecar" 48123
 ```
 
-The config is read only by the model loader, so a broken config shows up as a `/health` error instead of a crash. The process stays in the foreground, logs to stderr, and exits by itself within a second if its parent process dies. Kill it to stop it.
+The config is read only by the model loader, so a broken config shows up as a `/health` error instead of a crash. The process stays in the foreground, logs to stderr, and exits by itself within a second if its parent process dies. Kill it to stop it. When the port is taken it logs the bind error and exits with status 3 before loading anything.
 
 ## Endpoints
 
@@ -25,11 +25,12 @@ The config is read only by the model loader, so a broken config shows up as a `/
 Answers immediately, also while models load (first launch downloads several GB).
 
 ```json
-{"ready": true, "error": null, "stt_engine": "parakeet",
+{"ready": true, "error": null, "pid": 31519, "stt_engine": "parakeet",
  "stt_model": "mlx-community/parakeet-tdt-0.6b-v3",
  "cleanup_model": "devadathanmb/utter-dictation-cleanup-qwen3-1.7b-mlx-6bit"}
 ```
 
+- `pid` is the sidecar's process id. The app waits for its own child's, so another process on the port does not count as ready.
 - Loading: `ready` false, `error` null, model fields null. Keep polling.
 - Load failed: `ready` false, `error` is a message (e.g. bad config, download failure, or a hook file that fails to import, as `hook file voice.py: ModuleNotFoundError: …`). Show it; the server stays up, fix the cause and restart it.
 

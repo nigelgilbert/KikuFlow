@@ -118,12 +118,15 @@ import Foundation
     private struct Health: Decodable {
         let ready: Bool
         let error: String?
+        let pid: Int32?
     }
 
     private func poll(_ process: Process) async {
         while process.isRunning {
             if let (data, _) = try? await URLSession.shared.data(from: base.appending(path: "health")),
-               let health = try? JSONDecoder().decode(Health.self, from: data) {
+               let health = try? JSONDecoder().decode(Health.self, from: data),
+               // Another process holding the port answers too, while this one fails to bind and exits.
+               health.pid == process.processIdentifier {
                 if health.ready {
                     restarts = 0
                     status = .ready
