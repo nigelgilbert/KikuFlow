@@ -6,7 +6,7 @@ from typing import override
 
 from kiku import Plugin, load_model
 
-MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+MODEL = "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit"
 PREFIX = re.compile(r"\W*(?:Macintosh|Mac)\b", re.IGNORECASE)
 DARK_MODE = 'tell app "System Events" to tell appearance preferences to set dark mode to {}'
 NIGHT_SHIFT = (

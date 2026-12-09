@@ -11,7 +11,7 @@ from urllib.parse import quote_plus
 
 from kiku import Plugin, load_model, write_log
 
-MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+MODEL = "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit"
 WORDS = re.compile(r"\b(?:search|google)\b", re.IGNORECASE)
 URL = "https://www.google.com/search?q="
 BROWSERS = {"safari": "Safari", "firefox": "Firefox", "chrome": "Google Chrome"}
