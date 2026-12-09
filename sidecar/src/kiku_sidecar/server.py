@@ -96,6 +96,7 @@ async def health() -> dict:
     return {
         "ready": m is not None,
         "error": state.error,
+        "pid": os.getpid(),
         "stt_engine": m.config.stt_engine if m else None,
         "stt_model": m.config.stt_model if m else None,
         "cleanup_model": m.config.cleanup_model if m else None,
@@ -176,4 +177,7 @@ def exit_when_orphaned() -> None:
 def main() -> None:
     logging.basicConfig()
     threading.Thread(target=exit_when_orphaned, daemon=True).start()
-    uvicorn.run(app, host="127.0.0.1", port=int(sys.argv[1]))
+    config = uvicorn.Config(app, host="127.0.0.1", port=int(sys.argv[1]))
+    # Bound before the lifespan starts the model load, so a taken port exits with nothing half loaded.
+    listener = config.bind_socket()
+    uvicorn.Server(config).run(sockets=[listener])

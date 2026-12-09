@@ -1,4 +1,5 @@
 import asyncio
+import os
 import re
 import textwrap
 import threading
@@ -148,6 +149,7 @@ def test_health_answers_while_loading_then_reports_models(
     assert client.get("/health").json() == {
         "ready": True,
         "error": None,
+        "pid": os.getpid(),
         "stt_engine": "parakeet",
         "stt_model": "mlx-community/parakeet-tdt-0.6b-v3",
         "cleanup_model": "devadathanmb/utter-dictation-cleanup-qwen3-1.7b-mlx-6bit",
