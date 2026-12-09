@@ -57,16 +57,22 @@ def picks_command(reply: str, item: dict) -> bool:
     return label in [accepted.lower() for accepted in item["accept"]]
 
 
+def reads_as(browser: str | None, query: str, reading: dict) -> bool:
+    """Tell whether the browser and the plain query match one reading of an item's text."""
+    accepted = [plain(q) for q in reading["queries"]]
+    return browser == reading["browser"] and query in accepted
+
+
 def parses_search(reply: str, item: dict) -> bool:
-    """Tell whether the reply opens the item's search in the item's browser, as the hook reads it."""
+    """Tell whether the reply opens the item's search under one of its readings, as the hook reads it."""
     try:
         parsed = json.loads(reply)
         query = plain(parsed["query"])
         browser = parsed["browser"] if parsed["browser"] in BROWSERS else None
     except ValueError, KeyError, TypeError, AttributeError:
         return False
-    accepted = [plain(q) for q in item["queries"]]
-    return browser == item["browser"] and query in accepted
+    readings = [item, *item.get("or", [])]
+    return any(reads_as(browser, query, reading) for reading in readings)
 
 
 def terminal_passes(rows: list[dict], grades: Grades, ungraded: dict[str, set[str]]) -> dict:

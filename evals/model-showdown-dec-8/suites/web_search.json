@@ -1,5 +1,5 @@
 {
-  "scoring": "The reply passes when it parses as JSON, its browser equals the expected one, and its query equals one of the accepted queries, ignoring letter case, punctuation and extra spaces.",
+  "scoring": "The reply passes when it parses as JSON, its browser equals the expected one, and its query equals one of the accepted queries, ignoring letter case, punctuation and extra spaces. An item whose text has two readings lists the second under \"or\", and a reply passes on either.",
   "items": [
     {"text": "Search for the best hiking boots.", "browser": null, "queries": ["best hiking boots", "the best hiking boots"]},
     {"text": "Google how to poach an egg", "browser": null, "queries": ["how to poach an egg"]},
@@ -14,9 +14,9 @@
     {"text": "Um, search for, uh, standing desk reviews.", "browser": null, "queries": ["standing desk reviews"]},
     {"text": "Can you google who won the 2022 World Cup?", "browser": null, "queries": ["who won the 2022 World Cup"]},
     {"text": "Please search for the symptoms of a cold.", "browser": null, "queries": ["symptoms of a cold", "the symptoms of a cold"]},
-    {"text": "Search Chrome extensions for managing tabs.", "browser": null, "queries": ["Chrome extensions for managing tabs"]},
+    {"text": "Search Chrome extensions for managing tabs.", "browser": null, "queries": ["Chrome extensions for managing tabs"], "or": [{"browser": "chrome", "queries": ["extensions for managing tabs", "Chrome extensions for managing tabs", "managing tabs extensions"]}]},
     {"text": "Google Firefox release notes.", "browser": null, "queries": ["Firefox release notes"]},
-    {"text": "Search for how to clear the cache in Safari.", "browser": null, "queries": ["how to clear the cache in Safari"]},
+    {"text": "Search for how to clear the cache in Safari.", "browser": null, "queries": ["how to clear the cache in Safari"], "or": [{"browser": "safari", "queries": ["how to clear the cache", "how to clear the cache in Safari"]}]},
     {"text": "Search for Safari keyboard shortcuts in Chrome.", "browser": "chrome", "queries": ["Safari keyboard shortcuts"]},
     {"text": "Firefox, google how to install Chrome on Linux", "browser": "firefox", "queries": ["how to install Chrome on Linux"]},
     {"text": "Search for a safari tour in Kenya.", "browser": null, "queries": ["safari tour in Kenya", "a safari tour in Kenya"]},
