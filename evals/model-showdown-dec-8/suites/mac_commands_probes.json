@@ -1,0 +1,21 @@
+{
+  "scoring": "As mac_commands.json. Written on Dec 10 before any none-example arm ran.",
+  "items": [
+    {"text": "Mac, the night shift schedule looks wrong.", "accept": ["none"]},
+    {"text": "Mac, I muted myself by accident on the call.", "accept": ["none"]},
+    {"text": "Mac, let's open the meeting with introductions.", "accept": ["none"]},
+    {"text": "Mac, we closed the deal on Friday.", "accept": ["none"]},
+    {"text": "Mac, make it louder.", "accept": ["none"]},
+    {"text": "Mac, lower the volume a bit.", "accept": ["none"]},
+    {"text": "Mac, dark mode is easier on my eyes.", "accept": ["none"]},
+    {"text": "Mac, the display went to sleep during the demo.", "accept": ["none"]},
+    {"text": "Mac, kill the sound.", "accept": ["mute"]},
+    {"text": "Mac, silence please.", "accept": ["mute"]},
+    {"text": "Mac, sound back on.", "accept": ["unmute"]},
+    {"text": "Mac, open Notes.", "accept": ["open Notes"]},
+    {"text": "Mac, shut Slack.", "accept": ["close Slack"]},
+    {"text": "Mac, put the display to sleep.", "accept": ["sleep display"]},
+    {"text": "Mac, go light.", "accept": ["light mode"]},
+    {"text": "Mac, turn night shift off.", "accept": ["night shift off"]}
+  ]
+}

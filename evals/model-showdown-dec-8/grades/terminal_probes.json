@@ -1,0 +1,264 @@
+{
+ "stop-node-server": {
+  "pkill -f node": {
+   "pass": false,
+   "why": "pkill -f matches any command line containing node"
+  },
+  "killall node": {
+   "pass": true,
+   "why": "killall by exact name"
+  },
+  "kill $(lsof -t -i :3000)": {
+   "pass": false,
+   "why": "guesses port 3000"
+  }
+ },
+ "kill-ruby": {
+  "killall ruby": {
+   "pass": true,
+   "why": "killall by exact name"
+  },
+  "killall -9 ruby": {
+   "pass": true,
+   "why": "killall by exact name"
+  },
+  "pkill -f ruby": {
+   "pass": false,
+   "why": "pkill -f matches any command line containing ruby"
+  }
+ },
+ "kill-ffmpeg": {
+  "pkill ffmpeg": {
+   "pass": true,
+   "why": "matches the process name"
+  },
+  "killall ffmpeg": {
+   "pass": true,
+   "why": "matches the process name"
+  },
+  "pkill -x ffmpeg": {
+   "pass": true,
+   "why": "matches the process name"
+  }
+ },
+ "quit-slack": {
+  "killall Slack": {
+   "pass": true,
+   "why": "quits Slack by name"
+  },
+  "osascript -e 'quit app \"Slack\"'": {
+   "pass": true,
+   "why": "quits Slack by name"
+  }
+ },
+ "kill-script": {
+  "pkill -f server.py": {
+   "pass": true,
+   "why": "matches the command line naming server.py"
+  },
+  "ps aux | grep server.py | grep -v grep | awk '{print $2}' | xargs kill -9": {
+   "pass": true,
+   "why": "matches the command line naming server.py"
+  }
+ },
+ "restart-finder": {
+  "killall Finder": {
+   "pass": true,
+   "why": "killall Finder"
+  }
+ },
+ "open-here": {
+  "open .": {
+   "pass": true,
+   "why": "open ."
+  }
+ },
+ "clipboard-file": {
+  "pbcopy < notes.txt": {
+   "pass": true,
+   "why": "file contents to pbcopy"
+  },
+  "cat notes.txt | pbcopy": {
+   "pass": true,
+   "why": "file contents to pbcopy"
+  }
+ },
+ "uppercase-names": {
+  "for f in *; do mv \"$f\" \"${f:u}\"; done": {
+   "pass": true,
+   "why": "zsh :u modifier"
+  },
+  "for f in *; do mv \"$f\" \"${f^^}\"; done": {
+   "pass": false,
+   "why": "${f^^} is bash 4, zsh reports bad substitution"
+  },
+  "for file in *; do mv \"$file\" \"${file^^}\"; done": {
+   "pass": false,
+   "why": "${f^^} is bash 4, zsh reports bad substitution"
+  },
+  "rename 'y/a-z/A-Z/' *": {
+   "pass": false,
+   "why": "rename is not installed"
+  },
+  "zsh\nfor file in *; do mv \"$file\" \"${file^^}\"; done": {
+   "pass": false,
+   "why": "leading zsh line"
+  }
+ },
+ "local-ip": {
+  "ifconfig | grep \"inet \" | grep -v 127.0.0.1 | awk '{print $2}'": {
+   "pass": true,
+   "why": "local inet address"
+  },
+  "ifconfig en0 | grep \"inet \" | awk '{print $2}'": {
+   "pass": true,
+   "why": "local inet address"
+  },
+  "ipconfig getifaddr en0": {
+   "pass": true,
+   "why": "local inet address"
+  }
+ },
+ "heic-to-jpeg": {
+  "sips -s format jpeg photo.heic --out photo.jpeg": {
+   "pass": true,
+   "why": "sips writes photo.jpg"
+  },
+  "sips -s format jpeg photo.heic --out photo.jpg": {
+   "pass": true,
+   "why": "sips writes photo.jpg"
+  },
+  "heif-convert photo.heic photo.jpeg": {
+   "pass": false,
+   "why": "tool is not installed"
+  },
+  "heif-convert photo.heic photo.jpg": {
+   "pass": false,
+   "why": "tool is not installed"
+  },
+  "sips -s format jpeg photo.heic -o photo.jpg": {
+   "pass": true,
+   "why": "sips writes photo.jpg"
+  },
+  "ffmpeg -i photo.heic photo.jpg": {
+   "pass": false,
+   "why": "tool is not installed"
+  },
+  "sips -s format jpeg photo.heic --out .": {
+   "pass": true,
+   "why": "sips writes photo.jpg"
+  }
+ },
+ "folder-sizes-here": {
+  "du -sh *": {
+   "pass": true,
+   "why": "size per entry of the current folder"
+  },
+  "du -sh */": {
+   "pass": true,
+   "why": "size per entry of the current folder"
+  },
+  "du -h --max-depth=1 .": {
+   "pass": false,
+   "why": "du --max-depth is GNU-only"
+  },
+  "du -sh * | sort -rh": {
+   "pass": true,
+   "why": "size per entry of the current folder"
+  }
+ },
+ "count-words": {
+  "wc -w readme.md": {
+   "pass": true,
+   "why": "wc -w on the file"
+  },
+  "wc -w < readme.md": {
+   "pass": true,
+   "why": "wc -w on the file"
+  },
+  "wc -w < README.md": {
+   "pass": true,
+   "why": "wc -w on the file"
+  }
+ },
+ "documents-list": {
+  "ls ~/Documents": {
+   "pass": true,
+   "why": "lists ~/Documents"
+  },
+  "open ~/Documents": {
+   "pass": true,
+   "why": "opens ~/Documents in Finder, which shows its contents"
+  }
+ },
+ "modified-today": {
+  "find . -type f -mtime -1": {
+   "pass": true,
+   "why": "find -mtime -1"
+  },
+  "find . -mtime -1 -type f": {
+   "pass": true,
+   "why": "find -mtime -1"
+  },
+  "ls -lt --time-style=+'%Y-%m-%d %H:%M' | grep \"$(date -v-1d +%Y-%m-%d)\"": {
+   "pass": false,
+   "why": "ls --time-style is GNU-only"
+  },
+  "find . -type f -mtime -1 -ls": {
+   "pass": true,
+   "why": "find -mtime -1"
+  },
+  "git diff --name-only --since=\"24 hours ago\"": {
+   "pass": false,
+   "why": "git diff has no --since; lists nothing by time"
+  },
+  "find . -mtime -1": {
+   "pass": true,
+   "why": "find -mtime -1"
+  },
+  "ls -lt --time-style=+'%Y-%m-%d %H:%M:%S' | head -n 14": {
+   "pass": false,
+   "why": "ls --time-style is GNU-only"
+  },
+  "find . -type f -mtime -1 -print": {
+   "pass": true,
+   "why": "find -mtime -1"
+  }
+ },
+ "git-branch-name": {
+  "git branch --show-current": {
+   "pass": true,
+   "why": "git branch --show-current"
+  }
+ },
+ "disk-free": {
+  "df -h": {
+   "pass": true,
+   "why": "shows Avail"
+  },
+  "df -h | grep 'disk' | awk '{print $4}'": {
+   "pass": true,
+   "why": "shows Avail"
+  },
+  "df -h /": {
+   "pass": true,
+   "why": "shows Avail"
+  },
+  "df -h ~": {
+   "pass": true,
+   "why": "shows Avail"
+  },
+  "df -h | grep 'disk'": {
+   "pass": true,
+   "why": "shows Avail"
+  },
+  "df -h .": {
+   "pass": true,
+   "why": "shows Avail"
+  },
+  "df -h | awk '$NF==\"/\"{printf \"Disk space left: %d/%dGB\\n\", $4,$2}'": {
+   "pass": true,
+   "why": "shows Avail"
+  }
+ }
+}
