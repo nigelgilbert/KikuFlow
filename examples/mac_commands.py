@@ -57,6 +57,9 @@ class MacCommands(Plugin):
         elif name.startswith("close "):
             argv = [*QUIT, name.removeprefix("close ")]
         else:
-            argv = COMMANDS[name]
+            try:
+                argv = COMMANDS[name]
+            except KeyError:
+                return t
         subprocess.run(argv, check=True)
         return ""
