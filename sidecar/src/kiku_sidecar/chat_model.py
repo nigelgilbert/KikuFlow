@@ -6,6 +6,7 @@ from os.path import commonprefix
 from typing import Any, Literal, NamedTuple
 
 import mlx.core as mx
+import mlx.nn as nn
 from mlx_lm import generate, load
 from mlx_lm.models.cache import make_prompt_cache
 
@@ -16,6 +17,8 @@ type State = list[Any]
 
 # Each kept prefix holds the model's state for its tokens, about 30 MB for 335 tokens on a 7B.
 KEPT_PREFIXES = 8
+# mlx-lm's generate reads a prompt this many tokens at a time, which bounds the memory of one read.
+TOKENS_PER_READ = 2048
 
 
 def chat_messages(system: str, text: str, examples: Examples) -> Messages:
@@ -51,8 +54,10 @@ class MLXModel(Model):
         chat = self.tokenizer.apply_chat_template(
             messages, add_generation_prompt=True, tokenize=False
         )
-        # The chat template writes the special tokens itself.
-        return self.tokenizer.encode(chat, add_special_tokens=False)
+        # generate makes the same check when it is given the chat as a string.
+        bos = self.tokenizer.bos_token
+        add_special_tokens = bos is None or not chat.startswith(bos)
+        return self.tokenizer.encode(chat, add_special_tokens=add_special_tokens)
 
     def prompt(self, system: str, text: str, examples: Examples = ()) -> str:
         tokens = self.chat_tokens(system, text, examples)
@@ -78,11 +83,17 @@ class Prefix(NamedTuple):
     state: State
 
 
-def state_after(model: Any, tokens: list[int]) -> State:
-    """Return the model's state after it reads the tokens."""
+def state_after(model: nn.Module, tokens: list[int]) -> State:
+    """Return the model's state after it reads the tokens.
+
+    With no tokens the model is not called, and the state is a new one.
+    """
     state = make_prompt_cache(model)
-    model(mx.array(tokens)[None], cache=state)
-    mx.eval([layer.state for layer in state])
+    for start in range(0, len(tokens), TOKENS_PER_READ):
+        chunk = tokens[start : start + TOKENS_PER_READ]
+        batch = mx.array(chunk)[None]
+        model(batch, cache=state)
+        mx.eval([layer.state for layer in state])
     return state
 
 
@@ -94,7 +105,8 @@ def read_prefix(model: MLXModel, system: str, examples: Examples) -> Prefix:
     """
     one_chat = model.chat_tokens(system, "a", examples)
     another_chat = model.chat_tokens(system, "b", examples)
-    tokens = list(commonprefix([one_chat, another_chat]))
+    shared = commonprefix([one_chat, another_chat])
+    tokens = list(shared)
     return Prefix(tokens, state_after(model.model, tokens))
 
 
