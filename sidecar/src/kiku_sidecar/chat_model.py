@@ -1,13 +1,21 @@
 """The chat models that plugins bring: one copy of each, shared by every plugin that names it."""
 
-from functools import cache
-from typing import Literal
+from copy import deepcopy
+from functools import cache, lru_cache
+from os.path import commonprefix
+from typing import Any, Literal, NamedTuple
 
+import mlx.core as mx
 from mlx_lm import generate, load
+from mlx_lm.models.cache import make_prompt_cache
 
 type Engine = Literal["mlx"]
 type Examples = tuple[tuple[str, str], ...]
 type Messages = list[dict[str, str]]
+type State = list[Any]
+
+# Each kept prefix holds the model's state for its tokens, about 30 MB for 335 tokens on a 7B.
+KEPT_PREFIXES = 8
 
 
 def chat_messages(system: str, text: str, examples: Examples) -> Messages:
@@ -37,15 +45,57 @@ class MLXModel(Model):
     def __init__(self, name: str) -> None:
         self.model, self.tokenizer = load(name)[:2]
 
-    def prompt(self, system: str, text: str, examples: Examples = ()) -> str:
+    def chat_tokens(self, system: str, text: str, examples: Examples) -> list[int]:
+        """Return the tokens of the chat for `text`, up to where the reply starts."""
         messages = chat_messages(system, text, examples)
         chat = self.tokenizer.apply_chat_template(
             messages, add_generation_prompt=True, tokenize=False
         )
+        # The chat template writes the special tokens itself.
+        return self.tokenizer.encode(chat, add_special_tokens=False)
+
+    def prompt(self, system: str, text: str, examples: Examples = ()) -> str:
+        tokens = self.chat_tokens(system, text, examples)
+        prefix = read_prefix(self, system, examples)
+        state = None
+        starts_with_prefix = tokens[: len(prefix.tokens)] == prefix.tokens
+        if starts_with_prefix:
+            # generate adds the tokens it reads to the state it is given.
+            state = deepcopy(prefix.state)
+            tokens = tokens[len(prefix.tokens) :]
         # Room for a reply that expands the text, but a runaway generation still stops.
         max_tokens = 4 * len(self.tokenizer.encode(text)) + 64
-        reply = generate(self.model, self.tokenizer, chat, max_tokens=max_tokens)
+        reply = generate(
+            self.model, self.tokenizer, tokens, max_tokens=max_tokens, prompt_cache=state
+        )
         return reply.strip()
+
+
+class Prefix(NamedTuple):
+    """The tokens that start every chat of one hook, and the model's state after reading them."""
+
+    tokens: list[int]
+    state: State
+
+
+def state_after(model: Any, tokens: list[int]) -> State:
+    """Return the model's state after it reads the tokens."""
+    state = make_prompt_cache(model)
+    model(mx.array(tokens)[None], cache=state)
+    mx.eval([layer.state for layer in state])
+    return state
+
+
+@lru_cache(maxsize=KEPT_PREFIXES)
+def read_prefix(model: MLXModel, system: str, examples: Examples) -> Prefix:
+    """Return the prefix of every chat under `system` and `examples`, read by the model once.
+
+    A later prompt starts from the saved state, so the model reads only the text.
+    """
+    one_chat = model.chat_tokens(system, "a", examples)
+    another_chat = model.chat_tokens(system, "b", examples)
+    tokens = list(commonprefix([one_chat, another_chat]))
+    return Prefix(tokens, state_after(model.model, tokens))
 
 
 @cache
