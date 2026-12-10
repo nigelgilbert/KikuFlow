@@ -20,7 +20,7 @@ EXAMPLES = (
     ("lowercase the name of every file in this folder.", 'for f in *; do mv "$f" "${f:l}"; done'),
     ("show when each file in this folder was last modified.", "stat -f '%Sm %N' *"),
     ("open my downloads folder.", "open ~/Downloads"),
-    ("show my public IP address.", "curl -s https://ifconfig.me"),
+    ("shut down everything node is running.", "killall node"),
     ("turn every PNG in this folder into a JPEG.", "sips -s format jpeg *.png --out ."),
     ("show the last commit message.", "git log -1 --pretty=%B"),
 )
