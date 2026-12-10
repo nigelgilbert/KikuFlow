@@ -12,6 +12,18 @@ PROMPT = (
     "Write the zsh command for macOS that does what the user asks, run from the folder they mean. "
     "Output only the command, on one line, with no code fence and no explanation."
 )
+EXAMPLES = (
+    ("show the five biggest folders in my home folder.", "du -sh ~/*/ | sort -rh | head -5"),
+    ("show every process owned by root sorted by CPU.", "ps -U root -r -o pid,pcpu,comm"),
+    ("replace tabs with four spaces in notes.txt.", "sed -i '' $'s/\\t/    /g' notes.txt"),
+    ("copy the current folder path to the clipboard.", "pwd | pbcopy"),
+    ("lowercase the name of every file in this folder.", 'for f in *; do mv "$f" "${f:l}"; done'),
+    ("show when each file in this folder was last modified.", "stat -f '%Sm %N' *"),
+    ("open my downloads folder.", "open ~/Downloads"),
+    ("shut down everything node is running.", "killall node"),
+    ("turn every PNG in this folder into a JPEG.", "sips -s format jpeg *.png --out ."),
+    ("show the last commit message.", "git log -1 --pretty=%B"),
+)
 
 
 class Terminal(Plugin):
@@ -24,5 +36,5 @@ class Terminal(Plugin):
         said = PREFIX.match(t)
         if not said:
             return t
-        reply = self.model.prompt(PROMPT, said[1])
+        reply = self.model.prompt(PROMPT, said[1], EXAMPLES)
         return reply.strip("` \n") or t
