@@ -30,7 +30,10 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def pasted_by_hook(reply: str) -> str:
-    """Return what hooks/terminal.py pastes for the reply today."""
+    """Return the reply as hooks/terminal.py strips it today.
+
+    The hook pastes the dictated text when this is empty. No saved reply strips to empty.
+    """
     return reply.strip().strip("` \n")
 
 

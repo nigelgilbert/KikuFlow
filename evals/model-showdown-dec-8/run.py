@@ -71,6 +71,14 @@ def backtick_tokens(tokenizer: Any) -> tuple[list[int], list[int]]:
     return openers, doubles
 
 
+def prompt_token_count(tokenizer: Any, chat: str) -> int:
+    """Return how many tokens stream_generate encodes the rendered chat to."""
+    # stream_generate adds special tokens unless the chat starts with the BOS token.
+    bos = tokenizer.bos_token
+    add_special_tokens = bos is None or not chat.startswith(bos)
+    return len(tokenizer.encode(chat, add_special_tokens=add_special_tokens))
+
+
 def ban(banned: list[int], prompt_tokens: int | None) -> Any:
     """Return a logits processor that rules the tokens out, at the reply's first token or at all."""
     ids = mx.array(banned)
@@ -92,10 +100,11 @@ def reply_to(model: Any, tokenizer: Any, chat: str, max_tokens: int, sampler: st
     stops = set(tokenizer.eos_token_ids)
     if sampler in (BAN_FIRST, BAN_FENCE):
         openers, doubles = backtick_tokens(tokenizer)
-        prompt_tokens = len(tokenizer.encode(chat))
-        processors.append(
-            ban(openers, prompt_tokens) if sampler == BAN_FIRST else ban(doubles, None)
-        )
+        if sampler == BAN_FIRST:
+            without_backticks = ban(openers, prompt_token_count(tokenizer, chat))
+        else:
+            without_backticks = ban(doubles, None)
+        processors.append(without_backticks)
     if sampler == OPEN_FENCE:
         # The reply starts inside a fence and the closing fence ends it.
         chat += FENCE_START

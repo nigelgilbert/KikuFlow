@@ -3,7 +3,7 @@
     sidecar/.venv/bin/python evals/model-showdown-dec-8/example_sets.py only-ps drop-ps
 
 Each arm is a name in ARMS. Its replies go to results/terminal/ and results/terminal_probes/,
-one JSON object per line, in the format run.py writes. No reply is executed.
+one JSON object per line, with the fields run.py writes except prompt_tail. No reply is executed.
 """
 
 import argparse
