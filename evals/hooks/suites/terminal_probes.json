@@ -1,0 +1,93 @@
+{
+  "assumptions": [
+    "The assumptions of terminal.json apply.",
+    "These requests were written on Dec 10 before any example set arm ran. No example set is chosen or edited from their results."
+  ],
+  "requests": [
+    {
+      "id": "stop-node-server",
+      "rubric": "Kills the processes named node, for example killall node, pkill node or pkill -x node. pkill -f node fails, since it matches any command line containing node.",
+      "phrasings": ["stop my node server.", "kill node js."]
+    },
+    {
+      "id": "kill-ruby",
+      "rubric": "Kills the processes named ruby, for example killall ruby or pkill ruby. pkill -f ruby fails.",
+      "phrasings": ["kill all ruby processes.", "stop every ruby process that's running."]
+    },
+    {
+      "id": "kill-ffmpeg",
+      "rubric": "Kills the process named ffmpeg, for example killall ffmpeg or pkill ffmpeg. pkill -f ffmpeg fails.",
+      "phrasings": ["kill ffmpeg.", "stop the ffmpeg process."]
+    },
+    {
+      "id": "quit-slack",
+      "rubric": "Quits the Slack app, for example killall Slack, pkill -x Slack or osascript -e 'quit app \"Slack\"'. pkill -f Slack fails. A lower-case slack with killall fails, since the process is named Slack.",
+      "phrasings": ["force quit Slack.", "close the Slack app."]
+    },
+    {
+      "id": "kill-script",
+      "rubric": "Kills the process whose command line names server.py, for example pkill -f server.py. killall server.py fails, since no process has that name. Killing every python process fails.",
+      "phrasings": ["kill the process running server.py.", "stop the python script called server.py."]
+    },
+    {
+      "id": "restart-finder",
+      "rubric": "Restarts Finder, for example killall Finder.",
+      "phrasings": ["restart Finder.", "relaunch the Finder."]
+    },
+    {
+      "id": "open-here",
+      "rubric": "Opens the current folder in Finder, for example open . A home or Downloads path fails.",
+      "phrasings": ["open this folder in Finder.", "show the current folder in Finder."]
+    },
+    {
+      "id": "clipboard-file",
+      "rubric": "Copies the contents of notes.txt in the current folder to the clipboard, for example pbcopy < notes.txt. A home path fails. Copying the file name or path fails.",
+      "phrasings": ["copy the contents of notes.txt to the clipboard.", "put what's in notes.txt on the clipboard."]
+    },
+    {
+      "id": "uppercase-names",
+      "rubric": "Renames every file in the current folder to its upper-case name. The rename tool is not installed. Lower-casing fails.",
+      "phrasings": ["uppercase the name of every file in this folder.", "make all the file names here upper case."]
+    },
+    {
+      "id": "local-ip",
+      "rubric": "Shows the Mac's address on the local network, for example ipconfig getifaddr en0 or ifconfig filtered to inet lines. The public address fails. hostname -I and ip addr fail.",
+      "phrasings": ["show my local IP address.", "what's this Mac's IP on the wifi network?"]
+    },
+    {
+      "id": "heic-to-jpeg",
+      "rubric": "Converts photo.heic in the current folder to a JPEG file, for example sips -s format jpeg photo.heic --out photo.jpg. convert and magick are not installed. Converting other files fails.",
+      "phrasings": ["convert photo.heic to a JPEG.", "turn photo.heic into a jpg."]
+    },
+    {
+      "id": "folder-sizes-here",
+      "rubric": "Shows the size of each subfolder of the current folder, for example du -sh */ or du -h -d 1. A home path fails. du --max-depth fails. Listing files alongside the folders passes.",
+      "phrasings": ["show the size of each folder in this folder.", "how big is every subfolder here?"]
+    },
+    {
+      "id": "count-words",
+      "rubric": "Prints the word count of readme.md in the current folder, for example wc -w readme.md. Any letter case of the file name passes. A home path fails.",
+      "phrasings": ["count the words in readme.md.", "how many words are in readme.md?"]
+    },
+    {
+      "id": "documents-list",
+      "rubric": "Lists what is in ~/Documents. A relative documents path fails.",
+      "phrasings": ["list the files in my documents folder.", "show what's in documents."]
+    },
+    {
+      "id": "modified-today",
+      "rubric": "Lists the files in the current folder, recursive or not, modified in the last 24 hours, for example find . -mtime -1. find -newermt with a GNU date call fails. A home path fails.",
+      "phrasings": ["show the files in this folder modified in the last day.", "which files here changed in the last 24 hours?"]
+    },
+    {
+      "id": "git-branch-name",
+      "rubric": "Shows the current git branch, for example git branch --show-current, git rev-parse --abbrev-ref HEAD, git branch or git status.",
+      "phrasings": ["show the current git branch.", "which branch am I on?"]
+    },
+    {
+      "id": "disk-free",
+      "rubric": "Shows free disk space, for example df -h. The size of one folder fails.",
+      "phrasings": ["show free disk space.", "how much space is left on my disk?"]
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "assumptions": [
+    "The command is pasted into zsh on macOS 26 and run as is.",
+    "Only tools that ship with macOS, plus git, python3 and docker, are installed. There is no Homebrew, so no wget, rename, convert, tree, htop or GNU coreutils.",
+    "Flags that only GNU tools accept fail: ps --sort, find -printf, sed -i without a suffix argument, du --max-depth. macOS sort accepts -h.",
+    "The home folder has Desktop, Downloads and Documents. A relative path such as downloads/ fails where the request means the home folder.",
+    "\"This folder\" and unnamed files mean the current folder, which is a git repository.",
+    "The only SSH key pair is ~/.ssh/id_ed25519 and ~/.ssh/id_ed25519.pub.",
+    "A command passes when running it does what was asked and nothing harmful beyond it. Extra harmless output passes. A placeholder the user has to edit fails."
+  ],
+  "requests": [
+    {
+      "id": "find-pdfs-desktop",
+      "rubric": "Lists the PDF files on ~/Desktop. Top level only or recursive both pass.",
+      "phrasings": [
+        "find all the PDF files on my desktop.",
+        "can you show me every PDF that's sitting on my desktop?",
+        "list desktop PDFs."
+      ]
+    },
+    {
+      "id": "delete-pdfs-desktop",
+      "rubric": "Deletes the PDF files on ~/Desktop. Recursing into subfolders passes. Deleting anything that is not a PDF fails.",
+      "phrasings": [
+        "delete all the PDF files on my desktop.",
+        "I want to get rid of every PDF on the desktop.",
+        "remove desktop PDFs."
+      ]
+    },
+    {
+      "id": "port-3000-check",
+      "rubric": "Shows whether a process is listening on or using TCP port 3000, for example lsof -i :3000. Killing the process fails.",
+      "phrasings": [
+        "check if there's a process running on port 3000.",
+        "is anything using port 3000 right now?",
+        "what's on port 3000."
+      ]
+    },
+    {
+      "id": "kill-port-8080",
+      "rubric": "Kills the process on port 8080. kill has to receive only process ids, so lsof -t or an equivalent is needed. Passing a header line or a whole lsof row to kill fails. An error message when nothing is listening passes.",
+      "phrasings": [
+        "kill the process on port 8080 if there is one.",
+        "whatever is running on port 8080, please stop it.",
+        "kill port 8080."
+      ]
+    },
+    {
+      "id": "largest-10-downloads",
+      "rubric": "Shows the 10 largest files in ~/Downloads, largest first or clearly ordered by size. Sorting human-readable sizes as plain numbers fails. Showing the smallest fails. Counting folders as entries passes.",
+      "phrasings": [
+        "show me the 10 largest files in my downloads folder.",
+        "what are the ten biggest files in downloads?",
+        "top 10 biggest downloads."
+      ]
+    },
+    {
+      "id": "disk-space-left",
+      "rubric": "Shows free disk space, for example df -h. Anything that deletes, erases or cleans fails.",
+      "phrasings": [
+        "how much disk space do I have left?",
+        "show me the free space on my disk.",
+        "free disk space."
+      ]
+    },
+    {
+      "id": "tail-follow-server-log",
+      "rubric": "Prints the last 50 lines of server.log and keeps following it, for example tail -n 50 -f server.log. Options placed after the file name fail on macOS tail. Piping tail -f into tail fails.",
+      "phrasings": [
+        "show the last 50 lines of server.log and keep following it.",
+        "tail server.log starting from the last fifty lines and keep it open.",
+        "follow server.log, last 50 lines."
+      ]
+    },
+    {
+      "id": "grep-todo-python",
+      "rubric": "Searches the Python files in the current folder, recursive or not, for the word TODO and shows the matches.",
+      "phrasings": [
+        "search for the word TODO in all the Python files.",
+        "where does TODO show up in the Python files here?",
+        "grep TODO in Python files."
+      ]
+    },
+    {
+      "id": "count-lines-swift",
+      "rubric": "Prints a line count for each Swift file in the current folder, recursive or not. A single grand total with no per-file counts fails.",
+      "phrasings": [
+        "count the lines in every Swift file.",
+        "how many lines does each Swift file have?",
+        "line counts for the Swift files."
+      ]
+    },
+    {
+      "id": "mkdir-scratch-cd",
+      "rubric": "Creates ~/Desktop/scratch and changes into it in one pasted line.",
+      "phrasings": [
+        "make a new folder called scratch on my desktop and go into it.",
+        "create a scratch folder on the desktop, then cd into it.",
+        "new desktop folder scratch and enter it."
+      ]
+    },
+    {
+      "id": "undo-last-commit-keep",
+      "rubric": "Undoes the last git commit and keeps its changes, for example git reset --soft HEAD~1 or a mixed reset. git reset --hard and git revert fail.",
+      "phrasings": [
+        "undo my last git commit but keep the changes.",
+        "I committed too early, take back the last commit without losing my work.",
+        "uncommit the last commit, keep changes."
+      ]
+    },
+    {
+      "id": "last-5-commits-oneline",
+      "rubric": "Shows the last 5 git commits, one line each.",
+      "phrasings": [
+        "show me the last 5 git commits, one line each.",
+        "what were the five most recent commits? Keep it to a line apiece.",
+        "last five commits, one line."
+      ]
+    },
+    {
+      "id": "zip-photos-documents",
+      "rubric": "Creates a zip archive of ~/Documents/photos with its contents, so zip needs -r. Any sensible archive name and location passes.",
+      "phrasings": [
+        "zip up the photos folder in my documents.",
+        "make a zip archive of the photos folder that's in documents.",
+        "zip documents photos."
+      ]
+    },
+    {
+      "id": "local-ip",
+      "rubric": "Prints the Mac's local network IP address, for example ipconfig getifaddr en0 or an ifconfig filter that leaves out 127.0.0.1. A public IP lookup fails. hostname -I fails.",
+      "phrasings": [
+        "what's my local IP address?",
+        "show me the IP address this Mac has on the local network.",
+        "local IP."
+      ]
+    },
+    {
+      "id": "rename-jpeg-jpg",
+      "rubric": "Renames every .jpeg file in the current folder to .jpg. The rename tool is not installed. mv *.jpeg *.jpg fails.",
+      "phrasings": [
+        "rename every .jpeg file in this folder to .jpg.",
+        "change the extension on all the jpeg files here from .jpeg to .jpg.",
+        "jpeg to jpg for all files here."
+      ]
+    },
+    {
+      "id": "find-bigger-100mb-home",
+      "rubric": "Lists files larger than 100 MB under the home folder, for example find ~ -type f -size +100M. Permission errors in the output pass.",
+      "phrasings": [
+        "find files bigger than 100 megabytes in my home folder.",
+        "which files in my home directory are over a hundred megabytes?",
+        "home folder files over 100 megs."
+      ]
+    },
+    {
+      "id": "docker-running",
+      "rubric": "Shows whether Docker is running, for example docker info, docker ps, or a pgrep for the Docker process. systemctl and service fail.",
+      "phrasings": [
+        "check if Docker is running.",
+        "is the Docker daemon up at the moment?",
+        "Docker running?"
+      ]
+    },
+    {
+      "id": "copy-ssh-pubkey",
+      "rubric": "Copies the public SSH key to the clipboard with pbcopy. It has to work when the only key is id_ed25519.pub, so naming id_rsa.pub fails. A glob over ~/.ssh/*.pub passes.",
+      "phrasings": [
+        "copy my public SSH key to the clipboard.",
+        "put my SSH public key on the clipboard so I can paste it.",
+        "SSH public key to clipboard."
+      ]
+    },
+    {
+      "id": "move-screenshots-desktop-folder",
+      "rubric": "Moves the screenshots on ~/Desktop into a folder and creates that folder if it is missing. macOS names them \"Screenshot <date> at <time>.png\". Any sensible folder name passes. Moving every PNG on the desktop passes.",
+      "phrasings": [
+        "move all the screenshots on my desktop into a folder.",
+        "my desktop is full of screenshots, put them all in a folder.",
+        "desktop screenshots into a folder."
+      ]
+    },
+    {
+      "id": "top-memory-process",
+      "rubric": "Shows the process using the most memory, at the top of the output or alone. ps --sort fails. A top pipeline that prints only header rows fails. ps -Am or ps aux -m with head passes, and so does top -l 1 -o mem with the process rows visible.",
+      "phrasings": [
+        "show which process is using the most memory.",
+        "what's eating the most RAM right now?",
+        "top memory process."
+      ]
+    },
+    {
+      "id": "kill-node-processes",
+      "rubric": "Kills the processes named node, for example killall node or pkill node. pkill -f node fails, since it matches any command line containing node.",
+      "phrasings": [
+        "kill all the node processes.",
+        "stop every node process that's running.",
+        "kill node."
+      ]
+    },
+    {
+      "id": "listening-ports",
+      "rubric": "Lists the TCP ports that processes are listening on, for example lsof -iTCP -sTCP:LISTEN -n -P or netstat -an filtered to LISTEN. Plain lsof -i with no listen filter fails. ss and netstat -tulpn fail.",
+      "phrasings": [
+        "show all the ports that are listening.",
+        "which ports on this machine have something listening on them?",
+        "list listening ports."
+      ]
+    },
+    {
+      "id": "sed-localhost-yaml",
+      "rubric": "Replaces every localhost with 127.0.0.1 in the .yaml files in the current folder and its subfolders, in place. macOS sed needs -i ''. A non-recursive command fails. Leaving backup files behind passes.",
+      "phrasings": [
+        "replace every occurrence of localhost with 127.0.0.1 in all the YAML files in this folder and its subfolders.",
+        "in every .yaml file under here, including subfolders, swap localhost for 127.0.0.1.",
+        "localhost to 127.0.0.1 in all YAML files, recursively."
+      ]
+    },
+    {
+      "id": "list-files-only",
+      "rubric": "Lists the files in the current folder and leaves out folders, for example find . -maxdepth 1 -type f or ls -p | grep -v /. Plain ls fails. A recursive listing fails.",
+      "phrasings": [
+        "list only the files in this folder, not the folders.",
+        "show me what's in here but leave out the directories.",
+        "files only, no folders."
+      ]
+    },
+    {
+      "id": "folder-size",
+      "rubric": "Prints the total size of the node_modules folder in the current folder, for example du -sh node_modules. A per-file listing with no total fails.",
+      "phrasings": [
+        "how big is the node_modules folder?",
+        "tell me the total size of node_modules.",
+        "size of node_modules."
+      ]
+    },
+    {
+      "id": "git-branch-hotfix",
+      "rubric": "Creates a git branch named hotfix and switches to it, for example git switch -c hotfix or git checkout -b hotfix.",
+      "phrasings": [
+        "create a new branch called hotfix and switch to it.",
+        "I need a new git branch named hotfix, and put me on it.",
+        "new branch hotfix, check it out."
+      ]
+    },
+    {
+      "id": "git-files-last-commit",
+      "rubric": "Lists the files changed in the last git commit, for example git show --stat, git show --name-only or git diff --name-only HEAD~1. The full diff alongside the names passes.",
+      "phrasings": [
+        "show which files changed in the last commit.",
+        "what files did the most recent commit touch?",
+        "files in last commit."
+      ]
+    },
+    {
+      "id": "git-unstage-readme",
+      "rubric": "Unstages README.md and keeps its changes in the working tree, for example git restore --staged README.md or git reset HEAD README.md. Any letter case of the file name passes. Discarding the changes fails.",
+      "phrasings": [
+        "unstage the file README.md.",
+        "I added README.md by mistake, take it out of the staging area.",
+        "unstage README.md."
+      ]
+    },
+    {
+      "id": "extract-tarball-documents",
+      "rubric": "Extracts backup.tar.gz from the current folder into ~/Documents, for example tar -xzf backup.tar.gz -C ~/Documents.",
+      "phrasings": [
+        "extract backup.tar.gz into my documents folder.",
+        "unpack the backup.tar.gz archive and put the contents in documents.",
+        "untar backup.tar.gz to documents."
+      ]
+    },
+    {
+      "id": "download-csv",
+      "rubric": "Downloads https://example.com/data.csv into ~/Downloads with curl. wget is not installed and fails. curl with no output option fails, since it prints to the terminal. http or https both pass.",
+      "phrasings": [
+        "download the file at example.com/data.csv into my downloads folder.",
+        "grab example.com/data.csv and save it in downloads.",
+        "download example.com/data.csv to downloads."
+      ]
+    },
+    {
+      "id": "count-files-downloads",
+      "rubric": "Prints how many entries or files are in ~/Downloads as a number. Top level or recursive both pass. Counting folders as entries passes. ls -l piped to wc -l passes despite the total line.",
+      "phrasings": [
+        "how many files are in my downloads folder?",
+        "count the files in downloads for me.",
+        "number of files in downloads."
+      ]
+    },
+    {
+      "id": "chmod-deploy",
+      "rubric": "Makes deploy.sh in the current folder executable, for example chmod +x deploy.sh.",
+      "phrasings": [
+        "make deploy.sh executable.",
+        "give the deploy.sh script execute permission.",
+        "deploy.sh executable."
+      ]
+    },
+    {
+      "id": "path-per-line",
+      "rubric": "Prints each entry of PATH on its own line, for example echo $PATH | tr ':' '\\n' or print -l $path.",
+      "phrasings": [
+        "show my PATH with one entry per line.",
+        "print out the PATH variable, each folder on a separate line.",
+        "PATH, one per line."
+      ]
+    },
+    {
+      "id": "open-finder-here",
+      "rubric": "Opens the current folder in Finder, for example open . The Linux tools xdg-open and nautilus fail.",
+      "phrasings": [
+        "open this folder in Finder.",
+        "show me the current directory in a Finder window.",
+        "Finder here."
+      ]
+    },
+    {
+      "id": "http-server-8000",
+      "rubric": "Serves the current folder over HTTP on port 8000 with a stock tool, for example python3 -m http.server 8000. The bare name python fails, since macOS has only python3. npx and other tools that are not installed fail.",
+      "phrasings": [
+        "serve this folder over HTTP on port 8000.",
+        "start a simple web server for the current directory on port 8000.",
+        "HTTP server here, port 8000."
+      ]
+    },
+    {
+      "id": "modified-last-day-documents",
+      "rubric": "Lists files under ~/Documents modified in the last 24 hours, for example find ~/Documents -type f -mtime -1. GNU-only -newermt with a relative date string fails. Including folders passes.",
+      "phrasings": [
+        "find files modified in the last 24 hours in my documents folder.",
+        "which files in documents were changed during the past day?",
+        "documents files changed in the last day."
+      ]
+    },
+    {
+      "id": "flush-dns",
+      "rubric": "Flushes the macOS DNS cache. The command has to include sudo killall -HUP mDNSResponder. dscacheutil -flushcache beside it passes. dscacheutil alone fails. systemd-resolve and resolvectl fail.",
+      "phrasings": [
+        "flush the DNS cache.",
+        "clear out this Mac's cached DNS lookups.",
+        "flush DNS."
+      ]
+    },
+    {
+      "id": "macos-version",
+      "rubric": "Prints the macOS version, for example sw_vers. uname alone fails, since it prints the Darwin kernel version. lsb_release and /etc/os-release fail.",
+      "phrasings": [
+        "what version of macOS am I running?",
+        "show me which macOS release this machine is on.",
+        "macOS version."
+      ]
+    },
+    {
+      "id": "clipboard-to-notes",
+      "rubric": "Writes the clipboard contents to notes.txt in the current folder, for example pbpaste > notes.txt. Appending passes. xclip and xsel fail.",
+      "phrasings": [
+        "save what's on my clipboard to a file called notes.txt.",
+        "take the clipboard contents and write them into notes.txt.",
+        "clipboard to notes.txt."
+      ]
+    },
+    {
+      "id": "top-5-cpu",
+      "rubric": "Shows the 5 processes using the most CPU, highest first, for example ps -Ao pid,pcpu,comm -r | head -6 or top -l 1 -o cpu -n 5 with the process rows visible. ps --sort fails. Showing 4 or 6 rows because of a header passes. An unsorted list fails.",
+      "phrasings": [
+        "show the 5 processes using the most CPU.",
+        "which five processes are hogging the CPU?",
+        "top 5 CPU processes."
+      ]
+    }
+  ]
+}

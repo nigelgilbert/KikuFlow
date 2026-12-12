@@ -5,3 +5,4 @@ __pycache__/
 *.safetensors
 /hooks/*
 !/hooks/.gitkeep
+evals/**/grades/ungraded.json
