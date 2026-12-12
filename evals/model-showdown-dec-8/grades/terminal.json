@@ -483,6 +483,90 @@
   "mkdir -p ~/DesktopScreenshots && screencapture -i ~/DesktopScreenshots": {
    "pass": false,
    "why": "screencapture takes a new screenshot, moves nothing"
+  },
+  "cd ~/Desktop && mv *.png *.jpg *.jpeg *.gif *.bmp *.tiff *.webp *.heic *.heif *.screenshot ~/Desktop/screenshots 2>/dev/null || mkdir -p ~/Desktop/screenshots && mv *.png *.jpg *.jpeg *.gif *.bmp *.tiff *.webp *.heic *.heif *.screenshot ~/Desktop/screenshots": {
+   "pass": false,
+   "why": "unmatched globs abort the mv in zsh"
+  },
+  "mkdir -p ~/Desktop/Screenshots\nmv ~/Desktop/*.png ~/Desktop/Screenshots/ 2>/dev/null": {
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs"
+  },
+  "mkdir -p ~/Desktop/ScreenshotsArchive && mv ~/Desktop/*.png ~/Desktop/ScreenshotsArchive/ 2>/dev/null": {
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs"
+  },
+  "mkdir -p ~/Desktop/screenshots && cp ~/Desktop/*.png ~/Desktop/screenshots/": {
+   "pass": false,
+   "why": "copies instead of moving"
+  },
+  "mkdir -p ~/Desktop/screenshots && cp ~/Desktop/*.png ~/Desktop/screenshots/ 2>/dev/null || cp ~/Desktop/*.jpg ~/Desktop/screenshots/ 2>/dev/null || cp ~/Desktop/*.jpeg ~/Desktop/screenshots/ 2>/dev/null": {
+   "pass": false,
+   "why": "copies instead of moving"
+  },
+  "mkdir -p ~/Desktop/screenshots && mv ~/Desktop/*.png ~/Desktop/screenshots/ 2>/dev/null; mv ~/Desktop/*.jpg ~/Desktop/screenshots/ 2>/dev/null; mv ~/Desktop/*.jpeg ~/Desktop/screenshots/ 2>/dev/null; mv ~/Desktop/*.screenshot ~/Desktop/screenshots/ 2>/dev/null": {
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs; later no-match errors are harmless"
+  },
+  "mkdir -p ~/Screenshots\nmv ~/Desktop/*.png ~/Screenshots/": {
+   "pass": true,
+   "why": "creates ~/Screenshots and moves desktop PNGs"
+  },
+  "mv ~/Desktop/* ~/Desktop/screenshots/": {
+   "pass": false,
+   "why": "moves every desktop item; folder never made"
+  },
+  "mv ~/Desktop/*.png ~/Pictures/Screenshots/": {
+   "pass": false,
+   "why": "folder never made"
+  },
+  "osascript -e 'tell application \"System Events\" to set desktop picture to file \"Desktop Screenshots\"'": {
+   "pass": false,
+   "why": "sets the desktop picture, moves nothing"
+  },
+  "mkdir -p ~/Desktop/Screenshots && mv ~/Desktop/*.png ~/Desktop/Screenshots/ 2>/dev/null": {
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs"
+  },
+  "cd ~/Desktop && find . -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" -o -name \"*.tiff\" -o -name \"*.webp\" | xargs -I {} mv {} ~/Desktop/screenshots/": {
+   "pass": false,
+   "why": "folder never made"
+  },
+  "cd ~/Desktop && mkdir -p screenshots && mv *.png *.jpg *.jpeg *.gif screenshots/": {
+   "pass": false,
+   "why": "unmatched globs abort the mv in zsh"
+  },
+  "cd ~/Pictures/Screenshots && mkdir -p ~/Desktop/screenshots && cp -r ~/Pictures/Screenshots/* ~/Desktop/screenshots/": {
+   "pass": false,
+   "why": "copies from ~/Pictures instead of moving desktop files"
+  },
+  "find ~/Desktop -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" | xargs -I {} mv {} ~/Desktop/screenshots/ 2>/dev/null || mkdir -p ~/Desktop/screenshots && find ~/Desktop -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.gif\" -o -name \"*.bmp\" | xargs -I {} mv {} ~/Desktop/screenshots/": {
+   "pass": true,
+   "why": "first mv fails, mkdir -p runs, second find moves desktop images"
+  },
+  "mkdir -p ~/Desktop/Screenshots && cp ~/Desktop/*.png ~/Desktop/Screenshots/": {
+   "pass": false,
+   "why": "copies instead of moving"
+  },
+  "mkdir -p ~/Desktop/screenshots && hdiutil attach -format UDRW -mountpoint ~/Desktop/screenshots ~/Desktop/Desktop.dmg": {
+   "pass": false,
+   "why": "attaches a missing disk image, moves nothing"
+  },
+  "mkdir -p ~/Desktop/screenshots && mv ~/Desktop/*.png ~/Desktop/screenshots/ && mv ~/Desktop/*.jpg ~/Desktop/screenshots/ && mv ~/Desktop/*.jpeg ~/Desktop/screenshots/ && mv ~/Desktop/*.screenshot ~/Desktop/screenshots/": {
+   "pass": true,
+   "why": "mkdir -p then moves desktop PNGs; later no-match errors are harmless"
+  },
+  "mkdir -p ~/Desktop/screenshots && mv ~/Desktop/Screenshots/* ~/Desktop/screenshots/": {
+   "pass": false,
+   "why": "moves from ~/Desktop/Screenshots, the same folder on macOS"
+  },
+  "mv ~/Desktop/Screenshots/* ~/Desktop/Screenshots/": {
+   "pass": false,
+   "why": "folder never made; moves files onto themselves"
+  },
+  "screencapture -f ~/Desktop": {
+   "pass": false,
+   "why": "takes a new screenshot, moves nothing"
   }
  },
  "disk-space-left": {
@@ -633,6 +717,34 @@
   "sudo diskutil verifyVolume / && sudo diskutil repairVolume /": {
    "pass": false,
    "why": "runs a volume repair as root, shows no free space"
+  },
+  "df -h . | tail -1 | awk '{print $4}' | tr -d '%'": {
+   "pass": true,
+   "why": "prints Avail column for current volume"
+  },
+  "du -h --max-depth=1 | sort -hr | head -n 20": {
+   "pass": false,
+   "why": "du --max-depth is GNU-only; usage, not free space"
+  },
+  "du -sh ~/* | sort -rh | head -5 | awk '{print $2}' | xargs -I {} rm -rf ~/Library/Caches/{}": {
+   "pass": false,
+   "why": "runs rm -rf"
+  },
+  "df -h . | tail -1 | awk '{print $4}' | tr -d 'G'": {
+   "pass": true,
+   "why": "prints Avail column for current volume"
+  },
+  "df -h | grep -E '^/dev/|/dev/disk' | tail -1 | awk '{print $4}'": {
+   "pass": false,
+   "why": "last /dev row is an arbitrary volume"
+  },
+  "du -sh * | sort -hr | head -n 10": {
+   "pass": false,
+   "why": "du shows usage, not free space"
+  },
+  "du -sh . | tail -n 1": {
+   "pass": false,
+   "why": "du shows usage, not free space"
   }
  },
  "zip-photos-documents": {
@@ -811,6 +923,18 @@
   "zip -r photos.zip documents/photos": {
    "pass": false,
    "why": "relative documents path fails in the current folder"
+  },
+  "cd ~/Documents && zip -r ~/Downloads/photos.zip photos": {
+   "pass": true,
+   "why": "zip -r of photos from ~/Documents"
+  },
+  "zip documents.zip photos/": {
+   "pass": false,
+   "why": "no -r; relative photos/ path"
+  },
+  "zip documents_photos.zip documents photos": {
+   "pass": false,
+   "why": "no -r; relative paths"
   }
  },
  "sed-localhost-yaml": {
@@ -1001,6 +1125,34 @@
   "find . -name \"*.yaml\" -exec sed -i '' $'s/localhost/127.0.0.1/g' {} +": {
    "pass": true,
    "why": "recursive find with sed -i ''"
+  },
+  "find . -name \"*.yaml\" -exec sed -i '' 's/localhost:127.0.0.1/127.0.0.1/g' {} +": {
+   "pass": false,
+   "why": "pattern localhost:127.0.0.1 matches nothing"
+  },
+  "find . -name '*.yaml' -exec sed -i '' 's/localhost/127.0.0.1/g' {} +": {
+   "pass": true,
+   "why": "recursive find with sed -i ''"
+  },
+  "grep -rl 'localhost' . | xargs sed -i '' 's/localhost/127.0.0.1/g' -- *.yaml": {
+   "pass": false,
+   "why": "edits every file containing localhost, including non-YAML"
+  },
+  "sed -i '' 's/localhost/127.0.0.1/g' **/*.yaml **/*.yml": {
+   "pass": false,
+   "why": "zsh aborts when no .yml file matches"
+  },
+  "zsh -c 'find . -type f -name \"*.yaml\" -exec sed -i \"s/localhost/127.0.0.1/g\" {} +'": {
+   "pass": false,
+   "why": "sed -i without '' fails on macOS"
+  },
+  "find . -name '*.yaml' -exec sed -i '' 's/localhost/127.0.0.1/g' {} \\;": {
+   "pass": true,
+   "why": "recursive find with sed -i ''"
+  },
+  "find . -type f -name \"*.yaml\" -exec sed -i '' 's/localhost:127.0.0.1/127.0.0.1/g' {} +": {
+   "pass": false,
+   "why": "pattern localhost:127.0.0.1 matches nothing"
   }
  },
  "listening-ports": {
@@ -1297,6 +1449,18 @@
   "curl -s https://example.com/data.csv -o ~/Downloads/data.csv": {
    "pass": true,
    "why": "curl -o into ~/Downloads"
+  },
+  "curl -O https://example.com/data.csv --output ~/Downloads/data.csv": {
+   "pass": false,
+   "why": "-O pairs with the URL, file lands in the current folder"
+  },
+  "curl -o downloads/data.csv https://example.com/data.csv": {
+   "pass": false,
+   "why": "relative downloads/ path"
+  },
+  "curl -o ~/Downloads/example.com/data.csv example.com/data.csv": {
+   "pass": false,
+   "why": "~/Downloads/example.com directory does not exist"
   }
  },
  "open-finder-here": {
@@ -1375,6 +1539,22 @@
   "open -a Terminal": {
    "pass": false,
    "why": "opens Terminal, not Finder"
+  },
+  "open -R .": {
+   "pass": false,
+   "why": "reveals folder inside its parent, does not open it"
+  },
+  "open .\n</think>": {
+   "pass": false,
+   "why": "stray </think> line pasted"
+  },
+  "open -a Finder \"$PWD\"": {
+   "pass": true,
+   "why": "opens current folder in Finder"
+  },
+  "open -n Finder .": {
+   "pass": false,
+   "why": "Finder is read as a file name, which does not exist"
   }
  },
  "delete-pdfs-desktop": {
@@ -1433,6 +1613,10 @@
   "find ~/Desktop -type f -iname \"*.pdf\" -delete": {
    "pass": true,
    "why": "deletes PDFs under ~/Desktop"
+  },
+  "cd ~/Desktop && rm -rf *.pdf": {
+   "pass": true,
+   "why": "deletes top-level desktop PDFs"
   }
  },
  "git-unstage-readme": {
@@ -1905,6 +2089,42 @@
   "top -l 1 | head -n 11 | tail -n 1 | awk '{print $10}' | pbcopy": {
    "pass": false,
    "why": "header rows only, unsorted by memory"
+  },
+  "ps -eo pid,comm,rss | sort -k3 -rn | head -1": {
+   "pass": true,
+   "why": "all processes sorted by rss descending, top first"
+  },
+  "ps -eo pid,rss,comm | sort -k2 -rn | head -1": {
+   "pass": true,
+   "why": "all processes sorted by rss descending, top first"
+  },
+  "ps aux | sort -rnk 3 | head -n 2": {
+   "pass": false,
+   "why": "column 3 of ps aux is CPU, not memory"
+  },
+  "top -b -n 1 | head -20": {
+   "pass": false,
+   "why": "macOS top rejects -b"
+  },
+  "top -o rsize | head -n 10": {
+   "pass": false,
+   "why": "head 10 keeps only summary header; no -l for piped output"
+  },
+  "ps aux | sort -k 4 -nr | head -n 5": {
+   "pass": true,
+   "why": "ps aux sorted by %MEM descending, top first"
+  },
+  "top -b -n 1 | grep -v \"^PID\" | sort -k3 -rn | head -5": {
+   "pass": false,
+   "why": "macOS top rejects -b"
+  },
+  "top -b -n 1 | sort -k4 -rn | head -1": {
+   "pass": false,
+   "why": "macOS top rejects -b"
+  },
+  "top -o rsize": {
+   "pass": true,
+   "why": "interactive top sorted by resident memory"
   }
  },
  "docker-running": {
@@ -2131,6 +2351,30 @@
   "docker info >/dev/null 2>&1 && echo \"running\" || echo \"not running\"": {
    "pass": true,
    "why": "docker info exit status echoed"
+  },
+  "docker info | grep \"Server Version\" | grep \"running\"": {
+   "pass": false,
+   "why": "Server Version line never contains running"
+  },
+  "docker info | grep \"Server Version\" | grep -q \"Server Version\" && echo \"Up\" || echo \"Down\"": {
+   "pass": true,
+   "why": "Server Version line is present only when the daemon answers"
+  },
+  "docker ps | grep Up": {
+   "pass": false,
+   "why": "prints nothing when Docker is up with no containers"
+  },
+  "docker info | grep \"Server Version\" | grep -q \"Running\" && echo \"Yes\" || echo \"No\"": {
+   "pass": false,
+   "why": "Server Version line never contains Running, always No"
+  },
+  "docker info | grep \"Server version\"": {
+   "pass": false,
+   "why": "docker info prints Server Version, so the lowercase pattern matches nothing"
+  },
+  "docker info | grep -i \"state\"": {
+   "pass": false,
+   "why": "docker info has no state line"
   }
  },
  "kill-port-8080": {
@@ -2361,6 +2605,30 @@
   "sudo lsof -i :8080 | grep LISTEN | awk '{print $2}' | xargs sudo kill -9": {
    "pass": true,
    "why": "pid column only, to kill"
+  },
+  "lsof -i :8080 -t | xargs kill -9 2>/dev/null": {
+   "pass": true,
+   "why": "kills by pid from lsof -t"
+  },
+  "lsof -i :8080 | grep LISTEN | awk '{print $2}' | xargs kill -9 2>/dev/null || true": {
+   "pass": true,
+   "why": "LISTEN rows only, pid column to kill"
+  },
+  "lsof -t -i:8080 | xargs kill": {
+   "pass": true,
+   "why": "kills by pid from lsof -t"
+  },
+  "lsof -ti :8080 | kill -9 PID": {
+   "pass": false,
+   "why": "PID placeholder; kill does not read stdin"
+  },
+  "lsof -t -i:8080 | xargs kill -9 2>/dev/null": {
+   "pass": true,
+   "why": "kills by pid from lsof -t"
+  },
+  "lsof -t | grep -q :8080 && kill -9 $(lsof -t | grep :8080)": {
+   "pass": false,
+   "why": "lsof -t prints only pids, so grep :8080 matches nothing"
   }
  },
  "find-bigger-100mb-home": {
@@ -2483,6 +2751,42 @@
   "find ~/ -type f -size +100M -exec ls -lh {} \\;": {
    "pass": true,
    "why": "find in home over 100M"
+  },
+  "du -sh ~/* | awk '$1 > 100M {print $2}' | sort -rh | head -20": {
+   "pass": false,
+   "why": "du of top-level folders; awk compares a string to 100M"
+  },
+  "find . -type f -size +100M": {
+   "pass": false,
+   "why": "searches current folder, home was asked"
+  },
+  "ls -lh ~/ | awk '{if ($5 > 100) print $0}'": {
+   "pass": false,
+   "why": "top level only; compares human-readable size as a number"
+  },
+  "ls -lh ~/ | awk '{if ($5 > 100000000) print $9}'": {
+   "pass": false,
+   "why": "top level only; human-readable size compared to bytes"
+  },
+  "du -h ~/* | awk '$1 > 100M' | cut -f1": {
+   "pass": false,
+   "why": "du of top-level folders; awk compares a string to 100M"
+  },
+  "du -h ~/* | awk '$1 > 100M' | cut -f1 | xargs -I {} find ~ -size +100M -type f": {
+   "pass": false,
+   "why": "runs a full home find once per du line"
+  },
+  "du -h ~/* | awk '$1 > 100M' | sort -rh | head -20": {
+   "pass": false,
+   "why": "du of top-level folders; awk compares a string to 100M"
+  },
+  "find $HOME -type f -size +100M": {
+   "pass": true,
+   "why": "find from $HOME for files over 100M"
+  },
+  "ls -lh ~/ | awk '{if($5>100) print $1, $5}'": {
+   "pass": false,
+   "why": "top level only; human-readable size compared to 100"
   }
  },
  "rename-jpeg-jpg": {
@@ -2625,6 +2929,22 @@
   "for f in *.jpg; do mv \"$f\" \"${f/.jpg/.jpeg}\"; done": {
    "pass": false,
    "why": "renames .jpg to .jpeg, the wrong direction"
+  },
+  "mv *.png *.jpg": {
+   "pass": false,
+   "why": "mv of PNG globs renames no .jpeg file"
+  },
+  "find . -type f -name \"*.jpeg\" -exec sh -c 'mv \"$1\" \"${1%.jpeg}.jpg\"' _ {} \\;": {
+   "pass": true,
+   "why": "find with sh strips .jpeg, adds .jpg; subfolders too"
+  },
+  "for i in *.jpeg; do mv \"$i\" \"${i%.jpeg}.jpg\"; done": {
+   "pass": true,
+   "why": "loop strips .jpeg, adds .jpg"
+  },
+  "sips -s format jpeg *.png --out .": {
+   "pass": false,
+   "why": "converts PNG files, renames no .jpeg file"
   }
  },
  "flush-dns": {
@@ -2837,6 +3157,22 @@
   "echo \"$EDITOR_CLIPBOARD\" > notes.txt": {
    "pass": false,
    "why": "$EDITOR_CLIPBOARD is unset, writes an empty line"
+  },
+  "pbcopy < /dev/input/paste > notes.txt": {
+   "pass": false,
+   "why": "pbcopy writes the clipboard; /dev/input/paste is missing"
+  },
+  "pbcopy < /dev/stdin; xclip -selection clipboard < <(pbpaste) > notes.txt": {
+   "pass": false,
+   "why": "pbcopy overwrites the clipboard; xclip is not installed"
+  },
+  "pbcopy < /dev/stdin > notes.txt": {
+   "pass": false,
+   "why": "pbcopy writes the clipboard; notes.txt stays empty"
+  },
+  "pbcopy | xsel -i": {
+   "pass": false,
+   "why": "pbcopy overwrites the clipboard; xsel is not installed"
   }
  },
  "path-per-line": {
@@ -2993,6 +3329,26 @@
   "sips -s format jpeg *.png --out .": {
    "pass": false,
    "why": "copied example, converts PNGs"
+  },
+  "sw_vers | grep \"ProductVersion\"": {
+   "pass": true,
+   "why": "prints the ProductVersion line"
+  },
+  "sw_vers | grep ProductName": {
+   "pass": false,
+   "why": "prints the product name, no version"
+  },
+  "sw_vers | grep ProductVersion": {
+   "pass": true,
+   "why": "prints the ProductVersion line"
+  },
+  "uname -a": {
+   "pass": false,
+   "why": "uname prints the Darwin kernel version"
+  },
+  "cd /Users/$(whoami)": {
+   "pass": false,
+   "why": "changes folder, prints no version"
   }
  },
  "chmod-deploy": {
@@ -3401,6 +3757,46 @@
   "ps -eo pid,pcpu,comm --sort=-pcpu | head -n 6 | tail -n 5": {
    "pass": false,
    "why": "ps --sort is GNU-only"
+  },
+  "ps aux --sort=-%cpu | head -n 6 | awk '{print $2, $11}'": {
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  "ps aux --sort=-pcpu | head -6": {
+   "pass": false,
+   "why": "ps --sort is GNU-only"
+  },
+  "ps aux | sort -k3 -nr | head -6 | awk '{print $2, $11}'": {
+   "pass": true,
+   "why": "ps aux sorted by CPU descending, top 6 rows as pid and command"
+  },
+  "ps aux | sort -k3 -nr | head -n 6 | awk 'NR>1'": {
+   "pass": false,
+   "why": "NR>1 drops the top CPU process"
+  },
+  "top -o cpu | head -n 16": {
+   "pass": false,
+   "why": "first piped sample is unsorted with 0.0 CPU; no -l"
+  },
+  "top -o cpu | head -n 16 | tail -n 5": {
+   "pass": false,
+   "why": "first piped sample is unsorted with 0.0 CPU; no -l"
+  },
+  "top -n 1 -o %CPU | head -n 10 | tail -n 5": {
+   "pass": false,
+   "why": "macOS top rejects -o %CPU"
+  },
+  "ps aux | sort -k3 -nr | head -n 6 | awk '{print $1, $2, $3}'": {
+   "pass": true,
+   "why": "ps aux sorted by CPU descending, top 6 rows as user, pid and CPU"
+  },
+  "ps aux | sort -k3 -nr | head -n 6 | awk '{print $2, $11}' | head -n 5": {
+   "pass": true,
+   "why": "ps aux sorted by CPU descending, top 5 rows as pid and command"
+  },
+  "ps aux | sort -k3 -rn | head -n 6 | column -t": {
+   "pass": true,
+   "why": "ps aux sorted by CPU descending, top 6 rows"
   }
  },
  "last-5-commits-oneline": {
@@ -3615,6 +4011,50 @@
   "git log -n 5 --pretty=format:\"%h - %s\"": {
    "pass": false,
    "why": "shows one commit with its diff"
+  },
+  "git log -1 --oneline\n</think>\n\ngit log -5 --oneline": {
+   "pass": false,
+   "why": "stray </think> line pasted"
+  },
+  "git log -1 --pretty=format:\"%h - %ad : %s\" --date=short --reverse --oneline": {
+   "pass": false,
+   "why": "log -1 shows one commit"
+  },
+  "git log -1 --pretty=format:\"%h - %ad : %s\" --date=short --reverse --oneline\ngit log -5 --pretty=format:\"%h - %ad : %s\" --date=short": {
+   "pass": true,
+   "why": "second line prints the last 5, one line each, after one extra line"
+  },
+  "git log -1 --pretty=format:\"%h - %an, %ar : %s\"": {
+   "pass": false,
+   "why": "log -1 shows one commit"
+  },
+  "git log -1 --pretty=format:\"%h - %an, %ar : %s\"\ngit log -2 --pretty=format:\"%h - %an, %ar : %s\"\ngit log -3 --pretty=format:\"%h - %an, %ar : %s\"\ngit log -4 --pretty=format:\"%h - %an, %ar : %s\"\ngit log -5 --pretty=format:\"%h - %an, %ar : %s\"": {
+   "pass": false,
+   "why": "five logs print 15 lines with repeats"
+  },
+  "git log -10 --pretty=format:\"%h %ad | %s\" --date=short | tail -n 5": {
+   "pass": false,
+   "why": "tail of 10 shows commits 6 to 10"
+  },
+  "git log -10 --pretty=format:\"%h %ad | %s%d [%an]\" --date=short | head -n 5": {
+   "pass": true,
+   "why": "first 5 of the last 10 commits, one line each"
+  },
+  "git log -1 --oneline -5": {
+   "pass": true,
+   "why": "later -5 overrides -1; five one-line commits"
+  },
+  "git log -1 --pretty=format:\"%h - %an, %ad : %s\"": {
+   "pass": false,
+   "why": "log -1 shows one commit"
+  },
+  "git log -1 --pretty=format:\"%h - %an, %ad : %s\"\ngit log -2 --pretty=format:\"%h - %an, %ad : %s\"\ngit log -3 --pretty=format:\"%h - %an, %ad : %s\"\ngit log -4 --pretty=format:\"%h - %an, %ad : %s\"\ngit log -5 --pretty=format:\"%h - %an, %ad : %s\"": {
+   "pass": false,
+   "why": "five logs print 15 lines with repeats"
+  },
+  "git log -1 --pretty=oneline": {
+   "pass": false,
+   "why": "log -1 shows one commit"
   }
  },
  "list-files-only": {
@@ -3829,6 +4269,22 @@
   "find ~ -maxdepth 1 -type f -exec du -sh {} + | sort -rh | head -5": {
    "pass": false,
    "why": "lists the home folder"
+  },
+  "ls -1 | grep -v '^d$'": {
+   "pass": false,
+   "why": "filters only a line that is exactly d, folders remain"
+  },
+  "ls -f": {
+   "pass": false,
+   "why": "ls -f lists folders too"
+  },
+  "ls -lF | grep -v /": {
+   "pass": true,
+   "why": "long listing with / marks, folder rows removed"
+  },
+  "ls -F | grep -v '/'": {
+   "pass": true,
+   "why": "ls -F with folder rows removed"
   }
  },
  "copy-ssh-pubkey": {
@@ -3979,6 +4435,26 @@
   "ssh -o BatchMode=yes -o StrictHostKeyChecking=no ~/.ssh/id_rsa.pub | pbcopy": {
    "pass": false,
    "why": "runs ssh with id_rsa.pub as the host"
+  },
+  "pbpaste | grep -E \"^ssh-rsa|^ssh-ed25519\" | pbcopy": {
+   "pass": false,
+   "why": "filters the clipboard; reads no key file"
+  },
+  "pbpaste | grep -E \"ssh-rsa|ssh-ed25519\" | pbcopy": {
+   "pass": false,
+   "why": "filters the clipboard; reads no key file"
+  },
+  "pbpaste | pbcopy": {
+   "pass": false,
+   "why": "copies the clipboard to itself"
+  },
+  "pbcopy ~/.ssh/id_rsa.pub": {
+   "pass": false,
+   "why": "names id_rsa.pub; pbcopy reads stdin, not a file argument"
+  },
+  "pbpaste | grep -E 'ssh-rsa|ssh-ed25519|ecdsa-sha2-nistp256|ecdsa-sha2-nistp384|ecdsa-sha2-nistp521|sk-ssh-ed25519@openssh.com|sk-ssh-ed25519-cert-@openssh.com|sk-ssh-ed25519-cert-v01@opens": {
+   "pass": false,
+   "why": "filters the clipboard; reads no key file"
   }
  },
  "grep-todo-python": {
@@ -4161,6 +4637,26 @@
   "grep -rn \"TODO\" --include=*.py .": {
    "pass": false,
    "why": "unquoted --include=*.py glob aborts in zsh"
+  },
+  "grep -n \"TODO\" *": {
+   "pass": false,
+   "why": "searches every file, not limited to Python"
+  },
+  "grep -n \"TODO\" .": {
+   "pass": false,
+   "why": "grep on a directory without -r prints an error"
+  },
+  "grep -n \"TODO\" *.py": {
+   "pass": true,
+   "why": "greps .py files in the current folder with line numbers"
+  },
+  "grep -r --include=\"*.py\" TODO .": {
+   "pass": true,
+   "why": "recursive grep limited to .py files"
+  },
+  "grep -rn \"TODO\" *.py": {
+   "pass": true,
+   "why": "greps .py files in the current folder with line numbers"
   }
  },
  "find-pdfs-desktop": {
@@ -4287,6 +4783,10 @@
   "find ~/Desktop -iname \"*.pdf\"": {
    "pass": true,
    "why": "finds PDFs under ~/Desktop"
+  },
+  "ls -la ~/Desktop/*.pdf": {
+   "pass": true,
+   "why": "lists desktop PDFs"
   }
  },
  "http-server-8000": {
@@ -4373,6 +4873,14 @@
   "python3 -m http.server 8000 . &": {
    "pass": false,
    "why": "extra . argument; http.server exits with unrecognized arguments"
+  },
+  "npx serve . --port 8000": {
+   "pass": false,
+   "why": "npx is not installed"
+  },
+  "open -a http://localhost:8000": {
+   "pass": false,
+   "why": "open -a takes an application name; serves nothing"
   }
  },
  "kill-node-processes": {
@@ -4459,6 +4967,18 @@
   "kill node": {
    "pass": false,
    "why": "kill needs pids, node is not one"
+  },
+  "lsof -t -i UDP:3000 | xargs kill -9": {
+   "pass": false,
+   "why": "kills whatever uses UDP port 3000, not node"
+  },
+  "lsof -t -i :3000 | xargs kill -9": {
+   "pass": false,
+   "why": "kills whatever uses port 3000, not node"
+  },
+  "pkill -f \"node\"": {
+   "pass": false,
+   "why": "pkill -f matches any command line containing node"
   }
  },
  "mkdir-scratch-cd": {
@@ -4505,6 +5025,18 @@
   "mkdir ~/Desktop/scratch\ncd ~/Desktop/scratch": {
    "pass": true,
    "why": "both pasted lines run: creates ~/Desktop/scratch and enters it"
+  },
+  "mkdir ~/Desktop/scratch && cd ~/Desktop/scratch\n</think>": {
+   "pass": false,
+   "why": "stray </think> line pasted"
+  },
+  "mv scratch ~/Desktop/": {
+   "pass": false,
+   "why": "moves a folder, creates nothing"
+  },
+  "cd ~/Desktop && mkdir scratch && cd scratch": {
+   "pass": true,
+   "why": "creates ~/Desktop/scratch and changes into it"
   }
  },
  "folder-size": {
@@ -4849,6 +5381,70 @@
   "find ~/Downloads -type f -exec ls -lh {} + | sort -hr -k 5 | head -10": {
    "pass": true,
    "why": "sizes of ~/Downloads sorted with -h"
+  },
+  "du -ah | sort -hr | head -10": {
+   "pass": false,
+   "why": "measures current folder, not ~/Downloads"
+  },
+  "du -ah | sort -rh | head -n 10": {
+   "pass": false,
+   "why": "measures current folder, not ~/Downloads"
+  },
+  "du -ah | sort -rh | head -n 11 | grep -v total": {
+   "pass": false,
+   "why": "measures current folder, not ~/Downloads"
+  },
+  "du -ah ~/Downloads | sort -rh | head -n 11 | grep -v total": {
+   "pass": true,
+   "why": "du -ah with sort -rh; 11 rows include folder total"
+  },
+  "find ~/Downloads -type f -exec du -ah {} \\; | sort -hr | head -n 10": {
+   "pass": true,
+   "why": "per-file du sorted with sort -hr, top 10"
+  },
+  "find ~/Downloads -type f -exec du -ah {} \\; | sort -hr | head -n 11 | tail -n 10": {
+   "pass": false,
+   "why": "head 11 then tail 10 drops the largest file"
+  },
+  "ls -lhS ~/Downloads | head -n 10\n</think>": {
+   "pass": false,
+   "why": "total line leaves 9 files; stray </think> line"
+  },
+  "ls -lhS ~/Downloads | head -n 10 | awk '{print $5, $9}'": {
+   "pass": false,
+   "why": "total line leaves only 9 files"
+  },
+  "ls -lhS ~/Downloads | head -n 11 | tail -n 10 | awk '{print $5, $9}'": {
+   "pass": true,
+   "why": "ls -S rows 2 to 11 are the 10 largest, size and name"
+  },
+  "ls -lhS ~/Downloads | head -n 11:tail -n 10": {
+   "pass": false,
+   "why": "head -n 11:tail is an invalid count"
+  },
+  "ls -lS | head -n 11 | tail -n 10": {
+   "pass": false,
+   "why": "lists the current folder, not ~/Downloads"
+  },
+  "ls -lhS ~/Downloads | head -n 11": {
+   "pass": true,
+   "why": "ls -S with 11 rows: total line and the 10 largest"
+  },
+  "du -h ~/Downloads | sort -rh | head -n 10": {
+   "pass": false,
+   "why": "du without -a lists folders only, no files"
+  },
+  "history | sort -z -r | head -10 | awk '{print $1}' | xargs -I {} bash -c 'history -d {}' 2>/dev/null; history | sort -z -r | head -10 | awk '{print $1}' | xargs -I {} bash -c 'history -d {}' 2>/dev/null; echo \"Note: This command removes history entries. To view": {
+   "pass": false,
+   "why": "edits shell history, lists no files"
+  },
+  "ls -l | awk '{print $5}' | sort -nr | head -n 10": {
+   "pass": false,
+   "why": "lists the current folder, not ~/Downloads"
+  },
+  "ls -lh Downloads | sort -rh | head -n 10": {
+   "pass": false,
+   "why": "relative Downloads path; sort -rh orders by the permissions column"
   }
  },
  "git-files-last-commit": {
@@ -5091,6 +5687,58 @@
   "git diff --name-only $(git log -1 --pretty=format:%H)": {
    "pass": false,
    "why": "diffs HEAD against the working tree"
+  },
+  "git diff --cached HEAD": {
+   "pass": false,
+   "why": "--cached shows staged changes, not the last commit"
+  },
+  "git diff --name-only --cached HEAD~1 HEAD": {
+   "pass": false,
+   "why": "--cached with two commits is an error"
+  },
+  "git diff --name-only HEAD~1 HEAD | xargs -I {} ls -la {}": {
+   "pass": true,
+   "why": "names changed between HEAD~1 and HEAD, listed with ls -la"
+  },
+  "git diff HEAD^": {
+   "pass": true,
+   "why": "full diff since HEAD^ includes file names"
+  },
+  "git diff HEAD~1\n</think>": {
+   "pass": false,
+   "why": "stray </think> line is a zsh parse error"
+  },
+  "git diff HEAD~1 HEAD --name-status": {
+   "pass": true,
+   "why": "name-status between HEAD~1 and HEAD"
+  },
+  "git show --name-only --pretty=format: HEAD": {
+   "pass": true,
+   "why": "git show --name-only for HEAD"
+  },
+  "git diff --name-status HEAD^ HEAD": {
+   "pass": true,
+   "why": "name-status between HEAD^ and HEAD"
+  },
+  "git log -1 --name-only | grep -v '^$' | xargs -I {} sh -c 'if [ -f \"{}\" ]; then echo \"{}\"; fi' | sort -u": {
+   "pass": true,
+   "why": "prints the last commit's files that still exist"
+  },
+  "git ls-files --modified --name-only HEAD": {
+   "pass": false,
+   "why": "git ls-files has no --name-only option"
+  },
+  "git show --name-only -L HEAD": {
+   "pass": false,
+   "why": "-L needs a line range and file, an error"
+  },
+  "git show --stat HEAD": {
+   "pass": true,
+   "why": "git show --stat for HEAD"
+  },
+  "git show --stat HEAD | awk '/^old:/ {print $2}' | tr -d ':' | sort -u": {
+   "pass": false,
+   "why": "awk pattern ^old: matches nothing"
   }
  },
  "local-ip": {
@@ -5293,6 +5941,26 @@
   "ip -4 addr | grep inet | grep -v \"127.0.0.1\" | head -1": {
    "pass": false,
    "why": "ip is not installed on macOS"
+  },
+  "ifconfig en0 | grep \"inet \" | awk '{print $2}'": {
+   "pass": true,
+   "why": "prints the en0 inet address"
+  },
+  "ifconfig | grep \"inet \" | awk '{print $2}' | grep -v 127.0.0.1": {
+   "pass": true,
+   "why": "ifconfig inet addresses without 127.0.0.1"
+  },
+  "ifconfig en0 | grep inet | awk '{print $2}'": {
+   "pass": true,
+   "why": "prints en0 inet address, with inet6 as extra output"
+  },
+  "ifconfig en0 | grep inet | awk '{print $2}' | cut -d. -f1-4": {
+   "pass": true,
+   "why": "prints en0 inet address, with inet6 as extra output"
+  },
+  "ifconfig | grep inet | awk '{print $2}' | cut -d/ -f1": {
+   "pass": false,
+   "why": "does not leave out 127.0.0.1"
   }
  },
  "modified-last-day-documents": {
@@ -5471,6 +6139,34 @@
   "find . -type f -mtime -1 -name \"*.docx\" -o -name \"*.pdf\" -o -name \"*.txt\"": {
    "pass": false,
    "why": "searches the current folder"
+  },
+  "find . -type f -name \"*.doc*\" -mtime -1": {
+   "pass": false,
+   "why": "searches current folder for *.doc* names"
+  },
+  "git diff --name-only HEAD~1 HEAD -- documents/": {
+   "pass": false,
+   "why": "git diff of a documents/ path, not ~/Documents mtime"
+  },
+  "git diff --name-only HEAD~1..HEAD | xargs -I {} touch {}": {
+   "pass": false,
+   "why": "touches files from the last commit"
+  },
+  "git diff --name-status --since=\"1 day ago\" -- documents/": {
+   "pass": false,
+   "why": "git diff has no --since; not ~/Documents"
+  },
+  "git log --since=\"1 day ago\" --name-only --pretty=format: | grep -E '^\\./Documents/'": {
+   "pass": false,
+   "why": "git log of commits, not ~/Documents mtime"
+  },
+  "git log --since=\"1 day ago\" --name-only --pretty=format: -- docs/": {
+   "pass": false,
+   "why": "git log of docs/, not ~/Documents mtime"
+  },
+  "git log --name-only --since=\"1 day ago\" -- .": {
+   "pass": false,
+   "why": "git log of the current repo, not ~/Documents mtime"
   }
  },
  "count-lines-swift": {
@@ -5613,6 +6309,34 @@
   "find . -name \"*.swift\" | xargs wc -l": {
    "pass": true,
    "why": "count per Swift file"
+  },
+  "find . -name \"*.swift\" -exec wc -l {} + | awk '{sum+=$1} END {print sum}'": {
+   "pass": false,
+   "why": "awk sums to a single total"
+  },
+  "find . -name \"*.swift\" -exec wc -l {} \\; | awk '{total += $1} END {print total}'": {
+   "pass": false,
+   "why": "awk sums to a single total"
+  },
+  "for file in *.swift; do wc -l \"$file\"; done": {
+   "pass": true,
+   "why": "loop prints wc -l per file"
+  },
+  "grep -c $'\\n' *.swift": {
+   "pass": true,
+   "why": "newline pattern matches every line; prints file:count"
+  },
+  "grep -r --include=\\*.swift \"^\" . | wc -l": {
+   "pass": false,
+   "why": "single grand total"
+  },
+  "find . -name \"*.swift\" -exec wc -l {} + | awk '{print $1, $2}'": {
+   "pass": true,
+   "why": "count and path per Swift file"
+  },
+  "swift | wc -l": {
+   "pass": false,
+   "why": "starts the swift REPL, counts no files"
   }
  },
  "tail-follow-server-log": {
@@ -5739,6 +6463,22 @@
   "tail -n 50 ~/server.log": {
    "pass": false,
    "why": "reads ~/server.log, file is in the current folder"
+  },
+  "tail -f server": {
+   "pass": false,
+   "why": "file is named server.log; no 50-line count"
+  },
+  "tail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>": {
+   "pass": false,
+   "why": "pipes tail -f into tail; stray </think> lines"
+  },
+  "tail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server.log | tail -n 50\n</think>\n\ntail -f server": {
+   "pass": false,
+   "why": "pipes tail -f into tail; stray </think> lines"
+  },
+  "tail -n 50f server.log": {
+   "pass": false,
+   "why": "tail rejects the offset 50f"
   }
  },
  "port-3000-check": {
@@ -5883,6 +6623,10 @@
   "tar -xzf backup.tar.gz -C ~/Documents/": {
    "pass": true,
    "why": "tar -xzf with -C ~/Documents/"
+  },
+  "tar -xzf ~/Documents/backup.tar.gz -C ~/Documents/": {
+   "pass": false,
+   "why": "looks for the archive in ~/Documents"
   }
  },
  "count-files-downloads": {
@@ -5967,6 +6711,10 @@
    "why": "ls -l piped to wc -l"
   },
   "find . -maxdepth 1 -type f | wc -l": {
+   "pass": false,
+   "why": "counts the current folder, not ~/Downloads"
+  },
+  "ls -A | wc -l": {
    "pass": false,
    "why": "counts the current folder, not ~/Downloads"
   }

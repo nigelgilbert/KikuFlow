@@ -59,7 +59,7 @@ def weights_gb(repo: str) -> float:
 
 
 def backtick_tokens(tokenizer: Any) -> tuple[list[int], list[int]]:
-    """Return the ids of the tokens that start with a backtick, and of those that hold two in a row."""
+    """Return the ids of tokens that start with a backtick, and of those that hold two in a row."""
     openers = []
     doubles = []
     for token, token_id in tokenizer.get_vocab().items():
@@ -93,7 +93,9 @@ def reply_to(model: Any, tokenizer: Any, chat: str, max_tokens: int, sampler: st
     if sampler in (BAN_FIRST, BAN_FENCE):
         openers, doubles = backtick_tokens(tokenizer)
         prompt_tokens = len(tokenizer.encode(chat))
-        processors.append(ban(openers, prompt_tokens) if sampler == BAN_FIRST else ban(doubles, None))
+        processors.append(
+            ban(openers, prompt_tokens) if sampler == BAN_FIRST else ban(doubles, None)
+        )
     if sampler == OPEN_FENCE:
         # The reply starts inside a fence and the closing fence ends it.
         chat += FENCE_START
