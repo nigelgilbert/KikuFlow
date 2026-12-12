@@ -1,6 +1,6 @@
 """Score the saved replies and print one row per cell.
 
-    sidecar/.venv/bin/python evals/model-showdown-dec-8/score.py
+    sidecar/.venv/bin/python evals/hooks/score.py
 
 The two closed hooks are scored against their suites. Terminal commands are graded by a reader
 against each request's rubric. Each terminal suite's grades are kept in grades/<suite>.json as

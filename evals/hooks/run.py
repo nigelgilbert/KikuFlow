@@ -1,6 +1,6 @@
 """Run one model over hook suites and save every raw reply. No reply is executed.
 
-    sidecar/.venv/bin/python evals/model-showdown-dec-8/run.py \\
+    sidecar/.venv/bin/python evals/hooks/run.py \\
         mlx-community/Qwen3.5-4B-4bit terminal:P0 mac_commands:H0
 
 Each cell is task:variant. Its replies go to results/<task>/, one JSON object per line.

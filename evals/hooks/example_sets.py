@@ -1,6 +1,6 @@
 """Run Coder 7B over the terminal suite and the held-out probes, once per example set.
 
-    sidecar/.venv/bin/python evals/model-showdown-dec-8/example_sets.py only-ps drop-ps
+    sidecar/.venv/bin/python evals/hooks/example_sets.py only-ps drop-ps
 
 Each arm is a name in ARMS. Its replies go to results/terminal/ and results/terminal_probes/,
 one JSON object per line, with the fields run.py writes except prompt_tail. No reply is executed.

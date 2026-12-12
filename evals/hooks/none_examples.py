@@ -1,7 +1,7 @@
 """Run a model over the Mac command suite and its held-out probes, once per set of none examples.
 
-    sidecar/.venv/bin/python evals/model-showdown-dec-8/none_examples.py
-    sidecar/.venv/bin/python evals/model-showdown-dec-8/none_examples.py \\
+    sidecar/.venv/bin/python evals/hooks/none_examples.py
+    sidecar/.venv/bin/python evals/hooks/none_examples.py \\
         --model mlx-community/Qwen3-4B-Instruct-2507-4bit shipped
 
 Each arm is a name in ARMS and adds none examples to the hook's seven. With no arm named, every
