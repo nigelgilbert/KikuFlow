@@ -39,8 +39,9 @@ class MLXModel(Model):
 
     def prompt(self, system: str, text: str, examples: Examples = ()) -> str:
         messages = chat_messages(system, text, examples)
+        # Qwen3.5's template opens a thought unless thinking is turned off.
         chat = self.tokenizer.apply_chat_template(
-            messages, add_generation_prompt=True, tokenize=False
+            messages, add_generation_prompt=True, enable_thinking=False, tokenize=False
         )
         # Room for a reply that expands the text, but a runaway generation still stops.
         max_tokens = 4 * len(self.tokenizer.encode(text)) + 64
