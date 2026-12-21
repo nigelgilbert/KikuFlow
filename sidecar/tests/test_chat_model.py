@@ -7,8 +7,9 @@ from kiku_sidecar.chat_model import Messages, MLXModel, load_once
 
 class FakeTokenizer:
     def apply_chat_template(
-        self, messages: Messages, add_generation_prompt: bool, tokenize: bool
+        self, messages: Messages, add_generation_prompt: bool, enable_thinking: bool, tokenize: bool
     ) -> Messages:
+        assert not enable_thinking
         return messages
 
     def encode(self, text: str) -> list[str]:

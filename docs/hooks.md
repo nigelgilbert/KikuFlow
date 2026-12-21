@@ -70,7 +70,7 @@ A file that fails to import, or a plugin whose `__init__` fails, stops the app f
 A plugin can ask a chat model of its own. `load_model` from `kiku` loads one by name, and `prompt` asks it:
 
 - `self.model = load_model("mlx-community/Qwen3-4B-Instruct-2507-4bit")` in `__init__` loads the model when the app starts. The name is a Hugging Face repo in MLX format, downloaded the first time, or a folder on your Mac.
-- `self.model.prompt(system, text)` in a hook returns the model's reply to `text` under your system prompt. A third argument takes examples, each a pair of what a user said and the reply to give, as `(("Mac, dark mode.", "dark mode"),)`.
+- `self.model.prompt(system, text)` in a hook returns the model's reply to `text` under your system prompt. A third argument takes examples, each a pair of what a user said and the reply to give, as `(("Mac, dark mode.", "dark mode"),)`. Qwen3.5 replies with thinking off.
 
 A model stays in memory until you quit or reload. Plugins that name the same model share one copy, so the second costs no more memory. A different name is a different model.
 
